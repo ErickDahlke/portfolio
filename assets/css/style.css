@@ -337,3 +337,5 @@ body{margin:0}
 img{max-width:100%}
 [hidden]{display:none!important}
 @media(max-width:560px){.filters button{padding:11px 4px;font-size:15px;white-space:nowrap}.filters .l{display:none}.filters .sh{display:inline}}
+/* touch screens: swipeable strips (JS adds a slow drift) */
+@media(hover:none),(pointer:coarse){.s2-v,.mq{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;touch-action:pan-x pan-y}.s2-v::-webkit-scrollbar,.mq::-webkit-scrollbar{display:none}.s2-t,.mq-t{animation:none!important}}
