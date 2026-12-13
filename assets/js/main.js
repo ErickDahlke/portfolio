@@ -350,8 +350,16 @@ document.querySelector('.brand').addEventListener('click',e=>{e.preventDefault()
   };
   const req=()=>{if(!raf)raf=requestAnimationFrame(upd)};
   window.__sayUpd=upd;
+  /* desktop only: the text grows toward reading size as it comes to the middle of the screen and eases back out as it leaves */
+  let zraf=0;
+  const zoom=()=>{zraf=0;const el=document.querySelector('#say .say-t');if(!el)return;
+    if(!matchMedia('(hover:hover) and (pointer:fine) and (min-width:961px)').matches||rm()){el.style.transform='';return}
+    const r=el.getBoundingClientRect(),vh=innerHeight,c=(r.top+r.height/2)/vh,d=Math.min(1,Math.abs(c-.5)/.62),e=d*d*(3-2*d);
+    el.style.transform=`scale(${(1.08-.2*e).toFixed(4)})`};
+  const zreq=()=>{if(!zraf)zraf=requestAnimationFrame(zoom)};
+  addEventListener('scroll',zreq,{passive:true});addEventListener('resize',zreq);zreq();
   addEventListener('scroll',req,{passive:true});addEventListener('resize',req);addEventListener('hashchange',()=>setTimeout(req,60));
-  new MutationObserver(req).observe(document.getElementById('view')||document.body,{childList:true});
+  new MutationObserver(()=>{req();zreq()}).observe(document.getElementById('view')||document.body,{childList:true});
   req();
 })();
 (function(){var S='.gtrack,.grid',d=null,moved=false;
