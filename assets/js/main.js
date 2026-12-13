@@ -337,7 +337,7 @@ document.querySelector('.brand').addEventListener('click',e=>{e.preventDefault()
     if(above&&ref){const d=ref.getBoundingClientRect().top-b;if(d)window.scrollTo({top:scrollY+d,behavior:'instant'})}};
   const upd=()=>{raf=0;const s=document.getElementById('say');if(!s){sec=null;words=[];return}
     if(s!==sec)prep(s);
-    if(collapsed||rm()){s.classList.toggle('done',collapsed);if(rm())s.style.height='';words.forEach(w=>w.style.opacity=1);return}
+    if(collapsed){s.classList.toggle('done',collapsed);words.forEach(w=>w.style.opacity=1);return}
     const h=document.querySelector('header');hh=h?h.offsetHeight:80;s.style.setProperty('--hh',hh+'px');
     const pin=s.querySelector('.say-pin'),vh=innerHeight,ph=pin.offsetHeight,D=vh*(innerWidth<=860?1.15:1.5),top=Math.max(hh+12,(vh-ph)/2);
     s.style.height=(ph+D)+'px';s.style.setProperty('--top',top+'px');
