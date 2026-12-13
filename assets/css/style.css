@@ -338,4 +338,4 @@ img{max-width:100%}
 /* the two moving strips are look-only: no touch, click, drag or pause */
 .s2-v,.mq{pointer-events:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 /* desktop: zoom on the My pace text, driven by scroll position */
-@media(hover:hover) and (pointer:fine) and (min-width:961px){.say-t{transform-origin:70% 50%;transition:transform .45s cubic-bezier(.2,.7,.2,1);will-change:transform}}
+@media(hover:hover) and (pointer:fine) and (min-width:961px){.say-t{font-size:clamp(1.35rem,2.45vw,2.2rem);transform-origin:50% 50%;transition:transform .45s cubic-bezier(.2,.7,.2,1);will-change:transform}}
