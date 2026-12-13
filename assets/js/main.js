@@ -121,8 +121,7 @@ function home(){
     </div>
   </section>
   <section id="featured">
-    <div class="s2" id="s2"><div class="s2-v"><div class="s2-t" id="s2t">${[0,1].map(n=>`<div class="s2-row"${n?' aria-hidden="true"':''}>${STRIPF.map(([id,f,r])=>{const p=PROJECTS.find(x=>x.id===id);return `<div class="s2-i" style="--r:${r}"><img src="${f}" alt="${n?'':p.title}" decoding="async" draggable="false"></div>`}).join('')}</div>`).join('')}</div></div>
-      <button class="s2-pp" id="s2pp" type="button" aria-label="Pause the moving strip" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-p" d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/><path class="ic-pl" d="M8 5l11 7-11 7z" fill="currentColor"/></svg></button></div>
+    <div class="s2" id="s2"><div class="s2-v"><div class="s2-t" id="s2t">${[0,1].map(n=>`<div class="s2-row"${n?' aria-hidden="true"':''}>${STRIPF.map(([id,f,r])=>{const p=PROJECTS.find(x=>x.id===id);return `<div class="s2-i" style="--r:${r}"><img src="${f}" alt="${n?'':p.title}" decoding="async" draggable="false"></div>`}).join('')}</div>`).join('')}</div></div></div>
   </section>
   <section class="proof" aria-label="Numbers">
     <div><b>7+</b><span>years in design, 5+ of them in branding</span></div>
@@ -210,39 +209,9 @@ function home(){
   const fr=el=>el&&el.classList.toggle('fr',el.scrollLeft<el.scrollWidth-el.clientWidth-4);
   window.__nav=()=>{fr(gd);const n=view.querySelector('.gridnav');if(n)n.hidden=!(gd.scrollWidth>gd.clientWidth+4)};window.__nav();addEventListener('resize',()=>window.__nav&&window.__nav(),{signal:rzAC.signal});gd.addEventListener('scroll',()=>fr(gd),{passive:true});
   $('#gp2').onclick=()=>gd.scrollBy({left:-gs(),behavior:rm()?'auto':'smooth'});$('#gn2').onclick=()=>gd.scrollBy({left:gs(),behavior:rm()?'auto':'smooth'});
-  const s2=$('#s2'),s2t=$('#s2t'),s2pp=$('#s2pp');
+  const s2t=$('#s2t');
   const s2dur=()=>{const w=s2t.firstElementChild.scrollWidth;if(w)s2t.style.setProperty('--dur',(w/(innerWidth<720?40:55))+'s')};
   s2dur();addEventListener('resize',s2dur,{signal:rzAC.signal});
-  s2pp.onclick=()=>{const p=s2.classList.toggle('paused');s2pp.setAttribute('aria-pressed',p);s2pp.setAttribute('aria-label',p?'Play the moving strip':'Pause the moving strip')};
-  /* Touch screens: the strips are real swipeable scrollers with a gentle auto-drift on top.
-     (A pure CSS animation cannot be dragged, and animation + mask can disappear on iOS Safari.) */
-  if(matchMedia('(hover:none),(pointer:coarse)').matches){
-    const sig=rzAC.signal;
-    const drift=(sc,pps,isPaused)=>{
-      const tr=sc.firstElementChild;let pos=0,last=0,hold=0,inView=true,touched=false;
-      const half=()=>tr.scrollWidth/2;
-      const start=()=>{const h=half();if(h>0){sc.scrollLeft=h;pos=sc.scrollLeft}};
-      const wrap=()=>{const h=half();if(h<=sc.clientWidth)return false;if(sc.scrollLeft>=h*1.5){sc.scrollLeft-=h;return true}if(sc.scrollLeft<h*.5){sc.scrollLeft+=h;return true}return false};
-      start();if(window.ResizeObserver)new ResizeObserver(()=>{if(!touched)start()}).observe(tr);
-      addEventListener('load',()=>{if(!touched)start()},{once:true});
-      sc.addEventListener('touchstart',()=>{touched=true;hold=Infinity},{passive:true});
-      const rel=()=>{hold=performance.now()+2200};
-      sc.addEventListener('touchend',rel,{passive:true});sc.addEventListener('touchcancel',rel,{passive:true});
-      if(window.IntersectionObserver)new IntersectionObserver(e=>{inView=e[0].isIntersecting}).observe(sc);
-      let id=0;
-      const step=ts=>{
-        const dt=last?Math.min(ts-last,64)/1000:0;last=ts;
-        if(ts<hold){pos=sc.scrollLeft;wrap()}
-        else if(inView&&!document.hidden&&pps>0&&!isPaused()){
-          pos+=pps*dt;const h=half();if(h>sc.clientWidth&&pos>=h*1.5)pos-=h;sc.scrollLeft=pos;
-        }else pos=sc.scrollLeft;
-        id=requestAnimationFrame(step)};
-      id=requestAnimationFrame(step);
-      sig.addEventListener('abort',()=>cancelAnimationFrame(id));
-    };
-    drift($('.s2-v'),rm()?0:40,()=>s2.classList.contains('paused'));
-    drift($('.mq'),rm()?51:85,()=>false);
-  }
 }
 const gv=c=>{const d=c>2?[2.25,2]:[c,c-1],t=d;return `--n:${d[0]};--k:${d[1]};--n2:${t[0]};--k2:${t[1]}`};
 let rzAC=new AbortController();
