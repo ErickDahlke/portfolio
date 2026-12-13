@@ -3,6 +3,7 @@ const EMAIL='erick.dahlke@hotmail.com', CV='assets/docs/Erick-Dahlke-Resume.pdf'
 const CAL='https://calendar.app.google/baqktS463ukBgCdV8';
 const N=(slug,n)=>Array.from({length:n},(_,i)=>`assets/img/projects/${slug}/${String(i+1).padStart(2,'0')}.webp`);
 const B='Brand & Visual Identity', S='Social Media', A='Ads & Banners';
+const SHORT={[B]:'Brand',[S]:'Social',[A]:'Ads'};
 const CATS={
  [B]:'Brand strategy, identity systems and brandbooks for companies that need one clear look across every touchpoint.',
  [S]:'Carousels, feeds and stories built as one system, so every post looks like the same brand.',
@@ -144,7 +145,7 @@ function home(){
     </div>
   </section>
   <section id="work">
-    <div class="sechead rule"><div class="shl"><h2>All work</h2><div class="filters" role="group" aria-label="Type of work">${Object.keys(CATS).map(f=>`<button type="button" aria-pressed="${f===cat}" data-f="${f}">${f}<span class="n">${PROJECTS.filter(p=>p.type.includes(f)).length}</span></button>`).join('')}</div></div><span class="small">Browse by discipline: brand identity, social media, and ads and banners. Every project opens with the client's problem, what I did and the result, followed by the full gallery. Some clients appear in more than one discipline, because I worked on more than one part of their brand.</span></div>
+    <div class="sechead rule"><div class="shl"><h2>All work</h2><div class="filters" role="group" aria-label="Type of work">${Object.keys(CATS).map(f=>`<button type="button" aria-pressed="${f===cat}" data-f="${f}"><span class="l">${f}</span><span class="sh">${SHORT[f]}</span><span class="n">${PROJECTS.filter(p=>p.type.includes(f)).length}</span></button>`).join('')}</div></div><span class="small">Browse by discipline: brand identity, social media, and ads and banners. Every project opens with the client's problem, what I did and the result, followed by the full gallery. Some clients appear in more than one discipline, because I worked on more than one part of their brand.</span></div>
     <p class="catintro" id="catintro">${CATS[cat]}</p>
     <div class="grid" id="grid" style="${gv(PROJECTS.filter(p=>p.type.includes(cat)).length)}">${cards()}</div>
     <div class="arrows gridnav"><button class="arrow" id="gp2" type="button" aria-label="Previous projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button class="arrow" id="gn2" type="button" aria-label="Next projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
