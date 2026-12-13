@@ -71,7 +71,7 @@ h1,h2,h3{font-family:var(--display);font-weight:500;margin:0;text-wrap:balance}
 .mq li{display:flex;align-items:center;padding-right:clamp(64px,8vw,120px);flex:none}
 .mq li img{display:block;width:auto;max-width:none;opacity:.5;transition:opacity .4s;-webkit-user-drag:none;user-select:none}
 @keyframes mq{to{transform:translateX(-50%)}}
-@media(max-width:720px){.mq-t{animation-duration:20s}}
+@media(max-width:720px){.mq-t{animation-duration:36s}}
 @media(prefers-reduced-motion:reduce){.mq-t{animation-duration:110s}}
 @media(prefers-reduced-motion:reduce) and (max-width:720px){.mq-t{animation-duration:60s}}
 /* work */
