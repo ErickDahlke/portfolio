@@ -171,12 +171,12 @@ function home(){
       <div class="cards">
         <div class="box"><dl><div><dt>Position</dt><dd>Senior Graphic Designer</dd></div><div><dt>Experience</dt><dd>7+ years</dd></div><div><dt>Focus</dt><dd>Brand identity, social media, ads</dd></div><div><dt>Clients in</dt><dd>4+ countries</dd></div></dl></div>
         <div class="photo has"><img src="assets/img/profile/erick.webp" alt="Erick Dahlke" loading="lazy"></div>
-        <div class="box"><dl><div style="grid-column:1/-1"><dt>Languages</dt><dd>Portuguese native, English A2</dd></div><div style="grid-column:1/-1"><dt>Location</dt><dd>Curitiba, Brazil · GMT-3</dd></div></dl></div>
+        <div class="box"><dl><div style="grid-column:1/-1"><dt>Languages</dt><dd>Portuguese native, English B1</dd></div><div style="grid-column:1/-1"><dt>Location</dt><dd>Curitiba, Brazil · GMT-3</dd></div></dl></div>
       </div>
       <div class="steps" style="margin-top:44px">
         <div><h3>7+ years</h3><p>Graphic design and branding for 60+ brands in agribusiness, industrial, healthcare, hospitality, DTC and more.</p></div>
         <div><h3>Start to finish</h3><p>Brand strategy, identity, social media and ads, from the first question to the last file.</p></div>
-        <div><h3>Across time zones</h3><p>Based in Curitiba (GMT-3). Up to 4 hours of overlap with US and Europe. Clear written English, A2.</p></div>
+        <div><h3>Across time zones</h3><p>Based in Curitiba (GMT-3). Up to 4 hours of overlap with US and Europe. Clear written English, B1.</p></div>
         <div><h3>AI-assisted workflow</h3><p>AI tools speed up production and variations. The thinking and the decisions stay with me.</p></div>
       </div>
       <span class="label" style="display:block;margin:36px 0 12px">Skills</span>
@@ -199,7 +199,7 @@ function home(){
       <div class="facts" style="margin-top:36px">
         <div><span class="label">Availability</span><b>Full-time, part-time, freelance</b><span class="small">Remote</span></div>
         <div><span class="label">Time zone</span><b>GMT-3, Curitiba</b><span class="small">Up to 4 hours of overlap with US and Europe</span></div>
-        <div><span class="label">Language</span><b>English, A2</b><span class="small">Portuguese native</span></div>
+        <div><span class="label">Language</span><b>English, B1</b><span class="small">Portuguese native</span></div>
       </div>
     </div>
   </section>
