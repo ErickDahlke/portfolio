@@ -1,5 +1,6 @@
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 const EMAIL='erick.dahlke@hotmail.com', CV='assets/docs/Erick-Dahlke-Resume.pdf';
+const FORM_ENDPOINT=''; /* set to the form service address to turn the form on */
 const CAL='https://calendar.app.google/baqktS463ukBgCdV8';
 const N=(slug,n)=>Array.from({length:n},(_,i)=>`assets/img/projects/${slug}/${String(i+1).padStart(2,'0')}.webp`);
 const B='Brand & Visual Identity', S='Social Media', A='Ads & Banners';
@@ -94,6 +95,8 @@ const STRIPF=[["vora","assets/img/home-strip/vora-1.webp",1.779],["daniella-frei
 const $=s=>document.querySelector(s);
 const view=$('#view');
 let cat=B;
+const WK={'work-brand':B,'work-social':S,'work-ads':A};
+const ANCHORS=['featured','work','about','contact',...Object.keys(WK)];
 
 const PCOL={hedra:'#F5A623',matryx:'#2D6BF0',gisele:'#8A4A32',vora:'#3F8A3A',"claudia-moreira":'#A97BFF',"toda-joana":'#7A1F45',"felipe-cintra":'#9A7B55',"daniella-freitas":'#C0703F',peregrinobrand:'#E8683A'};
 function cards(){
@@ -106,6 +109,9 @@ function cards(){
 }
 function setCat(c){
   cat=c;
+  const wk=Object.keys(WK).find(k=>WK[k]===c);
+  if(wk&&location.hash.startsWith('#work')&&location.hash!=='#'+wk)history.replaceState(null,'','#'+wk);
+  markNav();
   view.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===cat));
   $('#grid').innerHTML=cards();$('#grid').scrollLeft=0;$('#grid').setAttribute('style',gv(PROJECTS.filter(p=>p.type.includes(cat)).length)); $('#catintro').textContent=CATS[cat];if(window.__nav)window.__nav();
 }
@@ -149,15 +155,6 @@ function home(){
     <div class="grid" id="grid" style="${gv(PROJECTS.filter(p=>p.type.includes(cat)).length)}">${cards()}</div>
     <div class="arrows gridnav"><button class="arrow" id="gp2" type="button" aria-label="Previous projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button class="arrow" id="gn2" type="button" aria-label="Next projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
   </section>
-  <section id="how">
-    <div class="sechead"><h2>How I work</h2></div>
-    <div class="steps">
-      <div><span class="label">Step 1</span><h3>Brief and diagnosis</h3><p>I start with questions about the business, the audience and the goal, before I open any design tool.</p></div>
-      <div><span class="label">Step 2</span><h3>Direction</h3><p>One clear idea and a visual direction you can approve before production begins.</p></div>
-      <div><span class="label">Step 3</span><h3>System</h3><p>Identity, templates and rules, so the next hundred pieces look like the first. I use AI tools to move faster, never to replace the thinking.</p></div>
-      <div><span class="label">Step 4</span><h3>Delivery</h3><p>Organized files, brand guidelines and templates, so your team can keep producing at the same level without waiting for me.</p></div>
-    </div>
-  </section>
   <section id="where">
     <div class="sechead"><h2>Industries I've worked in</h2></div>
     <div class="inds"><span>Agribusiness</span><span>Industrial</span><span>Healthcare</span><span>Hospitality</span><span>Retail</span><span>Education</span><span>Technology</span><span>Sports betting</span><span>DTC</span></div>
@@ -190,6 +187,17 @@ function home(){
       <h2>Need a Senior Graphic Designer on your team?</h2>
       <p style="max-width:52ch;margin:24px 0 0">I work with companies and teams in the US and Europe. Full-time, part-time or project by project, always remote. Send me a message with what you need.</p>
       <div class="ctas" style="margin-top:24px"><a class="pill solid" href="${CAL}" target="_blank" rel="noopener">Book a 20-min call</a><a class="pill" href="mailto:${EMAIL}">Email me</a><a class="pill" href="${CV}" target="_blank" rel="noopener">Resume (PDF)</a></div>
+      ${FORM_ENDPOINT?`<form class="cform" id="cform">
+        <span class="label">Or send a message here</span>
+        <div class="cf-grid">
+          <label for="cf-name"><span>Your name</span><input id="cf-name" name="name" type="text" autocomplete="name" required></label>
+          <label for="cf-email"><span>Email</span><input id="cf-email" name="email" type="email" autocomplete="email" required></label>
+          <label class="wide" for="cf-co"><span>Company <em>(optional)</em></span><input id="cf-co" name="company" type="text" autocomplete="organization"></label>
+          <label class="wide" for="cf-msg"><span>What do you need?</span><textarea id="cf-msg" name="message" rows="4" required></textarea></label>
+        </div>
+        <input class="hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="cf-bar"><button class="pill solid" type="submit">Send message</button><p class="small cf-note" id="cf-note" role="status" aria-live="polite"></p></div>
+      </form>`:''}
       <div class="links">
         <div><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></span><div class="lt"><b>Email</b><a href="mailto:${EMAIL}">${EMAIL}</a></div></div>
         <div><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.6v.1M12 16v-5.5M12 12.8c0-1.4 1-2.4 2.3-2.4 1.4 0 2.2.9 2.2 2.5V16"/></svg></span><div class="lt"><b>LinkedIn</b><a href="https://www.linkedin.com/in/erick-dahlke-5a23523b3" target="_blank" rel="noopener">Open profile</a></div></div>
@@ -205,6 +213,20 @@ function home(){
   </section>
   <div class="foot2"><span>&copy; Erick Dahlke</span><span>Client work is in Portuguese. Each case is explained in English. All brands belong to their owners.</span></div>`;
   view.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>setCat(b.dataset.f));
+  const cf=$('#cform');
+  if(cf)cf.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const note=$('#cf-note'),btn=cf.querySelector('button'),f=new FormData(cf);
+    if(f.get('website'))return; /* hidden field: only bots fill it */
+    if(!FORM_ENDPOINT){note.textContent='Test version: the form is not connected yet, so nothing was sent.';return}
+    btn.disabled=true;note.textContent='Sending...';
+    try{
+      const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name:f.get('name'),email:f.get('email'),company:f.get('company'),message:f.get('message')})});
+      if(!r.ok)throw new Error(r.status);
+      cf.reset();note.textContent='Thank you. I will reply soon.';
+    }catch(err){note.textContent=`Something went wrong. Please email me at ${EMAIL}.`}
+    finally{btn.disabled=false}
+  });
   const gd=$('#grid'),gs=()=>{const c=gd.querySelector('.card');return (c?c.getBoundingClientRect().width:gd.clientWidth)+(parseFloat(getComputedStyle(gd).columnGap)||14)};
   const fr=el=>el&&el.classList.toggle('fr',el.scrollLeft<el.scrollWidth-el.clientWidth-4);
   window.__nav=()=>{fr(gd);const n=view.querySelector('.gridnav');if(n)n.hidden=!(gd.scrollWidth>gd.clientWidth+4)};window.__nav();addEventListener('resize',()=>window.__nav&&window.__nav(),{signal:rzAC.signal});gd.addEventListener('scroll',()=>fr(gd),{passive:true});
@@ -259,12 +281,21 @@ function route(){
     lastPage=page;
     initFx();
     window.__sayUpd&&window.__sayUpd();
-    if(!(page==='home'&&['featured','work','about','contact','how'].includes(h)))window.scrollTo(0,0);
+    if(!(page==='home'&&ANCHORS.includes(h)))window.scrollTo(0,0);
   }
-  if(page==='home'&&['featured','work','about','contact','how'].includes(h)){const el=document.getElementById(h);if(el)el.scrollIntoView({behavior:rm()?'auto':'smooth'});}
-  document.querySelectorAll('nav a').forEach(a=>a.removeAttribute('aria-current'));
-  const cur=document.querySelector(`nav a[data-nav="${h}"]`);if(cur&&!isProj)cur.setAttribute('aria-current','page');
+  if(page==='home'&&ANCHORS.includes(h)){
+    if(WK[h]&&cat!==WK[h])setCat(WK[h]);
+    const el=document.getElementById(WK[h]?'work':h);if(el)el.scrollIntoView({behavior:rm()?'auto':'smooth'});
+  }
+  markNav();
 }
+function markNav(){
+  const h=(location.hash||'#home').slice(1);
+  document.querySelectorAll('header a[data-nav]').forEach(a=>a.removeAttribute('aria-current'));
+  const cur=document.querySelector(`header a[data-nav="${h}"]`);if(cur&&!h.startsWith('p-'))cur.setAttribute('aria-current','page');
+}
+/* clicking the link of the section you are already on should still scroll there */
+document.querySelector('header').addEventListener('click',e=>{const a=e.target.closest('a[data-nav]');if(a&&a.hash===location.hash){e.preventDefault();route();}});
 /* lightbox */
 let L={a:[],i:0,t:''};
 const lb=$('#lb');
@@ -321,23 +352,21 @@ function initFx(){
   },{passive:true});
   document.addEventListener('mouseleave',()=>{document.documentElement.classList.remove('cc');on=false;cancelAnimationFrame(raf);});
 })();
-/* clock */
-function tick(){try{const t=new Intl.DateTimeFormat('en-GB',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit'}).format(new Date());$('#clock').textContent=`Curitiba, Brazil · ${t} · GMT-3`;}catch(e){}}
-tick();setInterval(tick,30000);
 document.querySelector('.brand').addEventListener('click',e=>{e.preventDefault();const proj=location.hash.startsWith('#p-');if(location.hash!=='#home')location.hash='#home';if(!proj)scrollTo({top:0,behavior:rm()?'auto':'smooth'})});
 
 (function(){
-  let raf=0,sec=null,words=[],hh=80,maxP=0,collapsed=false,tm=0;
+  let raf=0,sec=null,words=[],hh=80,maxP=0,collapsed=false,tm=0,lastU=0;
   const prep=s=>{sec=s;words=[];s.querySelectorAll('.say-a,.say-b').forEach(p=>{const t=p.textContent.trim().split(/\s+/);p.textContent='';t.forEach((w,i)=>{const sp=document.createElement('span');sp.className='sw';sp.textContent=w;p.append(sp);if(i<t.length-1)p.append(' ');words.push(sp)})})};
   /* after the first pass the block folds into a normal section; the page is kept still while it happens */
   const fold=()=>{const s=document.getElementById('say');if(!s||collapsed||maxP<1)return;
-    const r=s.getBoundingClientRect(),vh=innerHeight,above=r.bottom<-24,below=r.top>vh+24;if(!above&&!below)return;
+    const r=s.getBoundingClientRect(),vh=innerHeight,above=r.bottom<-24,below=r.top>vh+24;if(!above&&!below&&lastU<1)return;
     const ref=document.getElementById('work'),b=ref?ref.getBoundingClientRect().top:0;
     s.classList.add('done');s.style.height='';s.style.removeProperty('--top');collapsed=true;
-    if(above&&ref){const d=ref.getBoundingClientRect().top-b;if(d)window.scrollTo({top:scrollY+d,behavior:'instant'})}};
+    /* keep the next section exactly where it was, so nothing jumps under the reader's eyes */
+    if(!below&&ref){const d=ref.getBoundingClientRect().top-b;if(d)window.scrollTo({top:scrollY+d,behavior:'instant'})}};
   const upd=()=>{raf=0;const s=document.getElementById('say');if(!s){sec=null;words=[];return}
     if(s!==sec)prep(s);
-    if(collapsed){s.classList.toggle('done',collapsed);words.forEach(w=>w.style.opacity=1);return}
+    if(collapsed){s.classList.toggle('done',collapsed);words.forEach(w=>w.style.opacity=1);const zt=s.querySelector('.say-t');if(zt)zt.style.transform='';return}
     const h=document.querySelector('header');hh=h?h.offsetHeight:80;s.style.setProperty('--hh',hh+'px');
     const pin=s.querySelector('.say-pin'),vh=innerHeight,ph=pin.offsetHeight,D=vh*(innerWidth<=860?1.15:1.5),top=Math.max(hh+12,(vh-ph)/2);
     s.style.height=(ph+D)+'px';s.style.setProperty('--top',top+'px');
@@ -345,6 +374,9 @@ document.querySelector('.brand').addEventListener('click',e=>{e.preventDefault()
     /* plays once per page load, going down: progress never goes back */
     maxP=Math.max(maxP,Math.max(0,Math.min(1,(.8*vh-r.top)/S)));
     const N=words.length,soft=7;
+    /* zoom: the block grows from 92% to 100% while it is read. It starts from its left edge and never goes above 100%, so it never crosses the margins */
+    lastU=(top-r.top)/D;
+    const zt=pin.querySelector('.say-t');if(zt)zt.style.transform=`scale(${(.92+.08*(1-Math.pow(1-maxP,3))).toFixed(4)})`;
     words.forEach((w,i)=>{const t=Math.max(0,Math.min(1,(maxP*(N+soft)-i)/soft));w.style.opacity=(.14+.86*t).toFixed(3)});
     if(maxP>=1){clearTimeout(tm);tm=setTimeout(fold,180)}
   };
