@@ -332,8 +332,14 @@ function initFx(){
 }
 (function(){
   const sp=document.createElement('div');sp.id='sp';document.body.append(sp);
-  const upd=()=>{const m=document.documentElement.scrollHeight-innerHeight;sp.style.transform=`scaleX(${m>0?Math.min(1,scrollY/m):0})`;};
-  addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+  let m=0,q=0;
+  const meas=()=>{m=document.documentElement.scrollHeight-innerHeight};
+  const upd=()=>{q=0;sp.style.transform=`scaleX(${m>0?Math.min(1,scrollY/m):0})`};
+  const req=()=>{if(!q)q=requestAnimationFrame(upd)};
+  const redo=()=>{meas();req()};
+  addEventListener('scroll',req,{passive:true});addEventListener('resize',redo);addEventListener('load',redo);
+  if(window.ResizeObserver){const ro=new ResizeObserver(redo);ro.observe(document.body);ro.observe(document.documentElement)}
+  redo();
   /* custom cursor: fine pointers only */
   if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
   const d=document.createElement('div'),r=document.createElement('div'),s=document.createElement('span');
@@ -352,11 +358,24 @@ function initFx(){
   },{passive:true});
   document.addEventListener('mouseleave',()=>{document.documentElement.classList.remove('cc');on=false;cancelAnimationFrame(raf);});
 })();
+/* the two moving strips only run while they are on screen */
+(function(){
+  if(!window.IntersectionObserver)return;
+  const io=new IntersectionObserver(es=>es.forEach(e=>e.target.style.animationPlayState=e.isIntersecting?'running':'paused'),{rootMargin:'120px 0px'});
+  const scan=()=>document.querySelectorAll('.mq-t,.s2-t').forEach(t=>{if(t.__io)return;t.__io=1;io.observe(t)});
+  new MutationObserver(scan).observe(document.getElementById('view')||document.body,{childList:true});scan();
+})();
 document.querySelector('.brand').addEventListener('click',e=>{e.preventDefault();const proj=location.hash.startsWith('#p-');if(location.hash!=='#home')location.hash='#home';if(!proj)scrollTo({top:0,behavior:rm()?'auto':'smooth'})});
 
 (function(){
-  let raf=0,sec=null,words=[],hh=80,maxP=0,collapsed=false,tm=0,lastU=0;
-  const prep=s=>{sec=s;words=[];s.querySelectorAll('.say-a,.say-b').forEach(p=>{const t=p.textContent.trim().split(/\s+/);p.textContent='';t.forEach((w,i)=>{const sp=document.createElement('span');sp.className='sw';sp.textContent=w;p.append(sp);if(i<t.length-1)p.append(' ');words.push(sp)})})};
+  let raf=0,sec=null,words=[],hh=80,maxP=0,collapsed=false,tm=0,lastU=0,M=null,dirty=true,ops=[],zs='',settled=null;
+  const prep=s=>{sec=s;words=[];ops=[];zs='';dirty=true;s.querySelectorAll('.say-a,.say-b').forEach(p=>{const t=p.textContent.trim().split(/\s+/);p.textContent='';t.forEach((w,i)=>{const sp=document.createElement('span');sp.className='sw';sp.textContent=w;p.append(sp);if(i<t.length-1)p.append(' ');words.push(sp)})})};
+  /* sizes are measured only when something changes (resize, fonts, first draw), not on every scroll frame */
+  const measure=()=>{const s=sec,pin=s&&s.querySelector('.say-pin');if(!pin)return;
+    const h=document.querySelector('header');hh=h?h.offsetHeight:80;s.style.setProperty('--hh',hh+'px');
+    const vh=innerHeight,ph=pin.offsetHeight,D=vh*(innerWidth<=860?1.15:1.5),top=Math.max(hh+12,(vh-ph)/2);
+    s.style.height=(ph+D)+'px';s.style.setProperty('--top',top+'px');
+    M={D,top,S:.8*vh-top+.86*D,vh};dirty=false};
   /* after the first pass the block folds into a normal section; the page is kept still while it happens */
   const fold=()=>{const s=document.getElementById('say');if(!s||collapsed||maxP<1)return;
     const r=s.getBoundingClientRect(),vh=innerHeight,above=r.bottom<-24,below=r.top>vh+24;if(!above&&!below&&lastU<1)return;
@@ -364,26 +383,30 @@ document.querySelector('.brand').addEventListener('click',e=>{e.preventDefault()
     s.classList.add('done');s.style.height='';s.style.removeProperty('--top');collapsed=true;
     /* keep the next section exactly where it was, so nothing jumps under the reader's eyes */
     if(!below&&ref){const d=ref.getBoundingClientRect().top-b;if(d)window.scrollTo({top:scrollY+d,behavior:'instant'})}};
-  const upd=()=>{raf=0;const s=document.getElementById('say');if(!s){sec=null;words=[];return}
+  const upd=()=>{raf=0;const s=document.getElementById('say');if(!s){sec=null;words=[];settled=null;return}
     if(s!==sec)prep(s);
-    if(collapsed){s.classList.toggle('done',collapsed);words.forEach(w=>w.style.opacity=1);const zt=s.querySelector('.say-t');if(zt)zt.style.transform='';return}
-    const h=document.querySelector('header');hh=h?h.offsetHeight:80;s.style.setProperty('--hh',hh+'px');
-    const pin=s.querySelector('.say-pin'),vh=innerHeight,ph=pin.offsetHeight,D=vh*(innerWidth<=860?1.15:1.5),top=Math.max(hh+12,(vh-ph)/2);
-    s.style.height=(ph+D)+'px';s.style.setProperty('--top',top+'px');
-    const r=s.getBoundingClientRect(),S=.8*vh-top+.86*D;
+    if(collapsed){if(settled===s)return;settled=s;s.classList.add('done');words.forEach(w=>w.style.opacity=1);const zt=s.querySelector('.say-t');if(zt)zt.style.transform='';return}
+    if(dirty||!M)measure();if(!M)return;
+    const pin=s.querySelector('.say-pin'),{D,top,S}=M;
+    const r=s.getBoundingClientRect();
     /* plays once per page load, going down: progress never goes back */
-    maxP=Math.max(maxP,Math.max(0,Math.min(1,(.8*vh-r.top)/S)));
+    maxP=Math.max(maxP,Math.max(0,Math.min(1,(.8*M.vh-r.top)/S)));
     const N=words.length,soft=7;
     /* zoom: the block grows from 92% to 100% while it is read. It starts from its left edge and never goes above 100%, so it never crosses the margins */
     lastU=(top-r.top)/D;
-    const zt=pin.querySelector('.say-t');if(zt)zt.style.transform=`scale(${(.92+.08*(1-Math.pow(1-maxP,3))).toFixed(4)})`;
-    words.forEach((w,i)=>{const t=Math.max(0,Math.min(1,(maxP*(N+soft)-i)/soft));w.style.opacity=(.14+.86*t).toFixed(3)});
+    const zt=pin.querySelector('.say-t'),z=`scale(${(.92+.08*(1-Math.pow(1-maxP,3))).toFixed(4)})`;
+    if(zt&&z!==zs){zt.style.transform=z;zs=z}
+    /* only the words whose value changed are touched */
+    for(let i=0;i<N;i++){const t=Math.max(0,Math.min(1,(maxP*(N+soft)-i)/soft)),v=(.14+.86*t).toFixed(3);if(ops[i]!==v){ops[i]=v;words[i].style.opacity=v}}
     if(maxP>=1){clearTimeout(tm);tm=setTimeout(fold,180)}
   };
   const req=()=>{if(!raf)raf=requestAnimationFrame(upd)};
+  const redo=()=>{dirty=true;req()};
   window.__sayUpd=upd;
-  addEventListener('scroll',req,{passive:true});addEventListener('resize',req);addEventListener('hashchange',()=>setTimeout(req,60));
-  new MutationObserver(req).observe(document.getElementById('view')||document.body,{childList:true});
+  addEventListener('scroll',req,{passive:true});addEventListener('resize',redo);addEventListener('hashchange',()=>setTimeout(req,60));
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(redo);
+  if(window.ResizeObserver){const ro=new ResizeObserver(redo),h=document.querySelector('header');if(h)ro.observe(h);const p0=document.querySelector('#say .say-pin');if(p0)ro.observe(p0);new MutationObserver(()=>{req();const p=document.querySelector('#say .say-pin');if(p)ro.observe(p)}).observe(document.getElementById('view')||document.body,{childList:true})}
+  else new MutationObserver(req).observe(document.getElementById('view')||document.body,{childList:true});
   req();
 })();
 (function(){var S='.gtrack,.grid',d=null,moved=false;

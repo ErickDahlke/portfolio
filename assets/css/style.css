@@ -181,10 +181,6 @@ footer ul{list-style:none;padding:0;margin:20px 0 0;display:flex;gap:8px;flex-wr
 .facts div+div{padding-left:20px}.facts div:last-child{border-right:0}
 .facts b{display:block;font:500 var(--d5) var(--display);letter-spacing:-.02em;margin:6px 0 4px}
 @media(max-width:760px){.facts{grid-template-columns:1fr}.facts div{border-right:0;border-bottom:1px solid var(--line);padding:16px 0}.facts div+div{padding-left:0}}
-.strip{position:relative;margin-bottom:clamp(36px,5vw,64px)}
-.strip figure{margin:0;flex:0 0 auto;scroll-snap-align:start;height:clamp(240px,34vw,420px);background:var(--surface);border-radius:2px;overflow:hidden}
-.strip img{height:100%;width:auto;display:block}
-.strip .arrows{display:flex;gap:6px;justify-content:flex-end;margin-top:12px}
 .arrow{width:40px;height:40px;border-radius:50%;border:1px solid var(--fg);background:transparent;color:var(--fg);cursor:pointer;font-size:16px}
 .arrow:hover{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
 .catintro{color:var(--muted);max-width:60ch;margin:-8px 0 28px}
@@ -357,3 +353,5 @@ img{max-width:100%}
 .pill:disabled{opacity:.5;cursor:default}
 @media(max-width:560px){.cf-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){nav a:hover,nav a:active,header .navcta:hover,header .navcta:active{transform:none}}
+/* phones and tablets: lighter effects while scrolling (no live blur behind the header, no blur on entering items) */
+@media(hover:none){header::before{background:rgba(243,242,238,.98);-webkit-backdrop-filter:none;backdrop-filter:none;will-change:auto}.rv{filter:none;transition:opacity .8s ease var(--d,0ms),transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}}
