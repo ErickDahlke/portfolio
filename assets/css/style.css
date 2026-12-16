@@ -353,5 +353,5 @@ img{max-width:100%}
 .pill:disabled{opacity:.5;cursor:default}
 @media(max-width:560px){.cf-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){nav a:hover,nav a:active,header .navcta:hover,header .navcta:active{transform:none}}
-/* phones and tablets: lighter effects while scrolling (no live blur behind the header, no blur on entering items) */
-@media(hover:none){header::before{background:rgba(243,242,238,.98);-webkit-backdrop-filter:none;backdrop-filter:none;will-change:auto}.rv{filter:none;transition:opacity .8s ease var(--d,0ms),transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}}
+/* phones and tablets: lighter effect while scrolling (no blur on entering items). The header keeps its blur */
+@media(hover:none){.rv{filter:none;transition:opacity .8s ease var(--d,0ms),transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}}
