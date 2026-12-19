@@ -559,3 +559,8 @@ body:not(.ready){overflow:hidden}
 @media(min-width:1001px){.imh{grid-template-columns:1fr 1.2fr}}
 @media(max-width:1000px){.gf:has(.vd){grid-template-columns:1fr}}
 .ab2 img.ph3{width:min(220px,60%);aspect-ratio:1;border-radius:50%;object-fit:cover;display:block;margin:0 0 20px}
+
+/* nav v2: brand left, links centre, button right */
+.bar{grid-template-columns:auto 1fr auto}.bar .l{justify-content:center;gap:28px}.bar .brand{justify-self:start}
+@media(max-width:1100px){.bar .l a:nth-child(n+3){display:inline}.bar .l{gap:16px;font-size:12px}.brand span{display:none}}
+@media(max-width:1000px){.bar{grid-template-columns:auto 1fr}.bar .l,.bar .r{display:none}}
