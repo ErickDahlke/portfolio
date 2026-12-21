@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Winona ad and email study by Erick Dahlke</title>
+<meta name="claude:search" content="A design case study page by Erick Dahlke: four numbered ads and a four-email flow made as an independent concept for Winona supplements. Shows the process, an ad wall, mobile and desktop email previews, and an about section.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F7F5FE">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600&display=swap">
+<style>
+:root{--bg:#F7F5FE;--ink:#312849;--muted:#625984;--plum:#5E4F86;--lilac:#AF8EFF;--accent:#6D47C9;--lavender:#D9D2FF;--mist:#EDE8FF;--line:#DED8F5}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 "Work Sans",system-ui,sans-serif;-webkit-tap-highlight-color:rgba(175,142,255,.25)}
+img{display:block;max-width:100%;height:auto}
+[hidden]{display:none!important}
+a{color:var(--accent)}
+h1,h2,h3{font-weight:500;letter-spacing:-.04em;line-height:1.05;text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+section,article[id]{scroll-margin-top:88px}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:99px;border:1px solid var(--ink);background:none;color:var(--ink);font-size:14px;font-weight:500;text-decoration:none;transition:background-color .2s,color .2s}
+.pill.fill{background:var(--ink);color:#fff}
+.pill:hover{background:var(--plum);border-color:var(--plum);color:#fff}
+.label{font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:20;background:#fff;padding:8px 14px}
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.who{display:flex;align-items:center;gap:10px;font-weight:500;text-decoration:none;color:var(--ink)}
+.who img{width:36px;height:36px;border-radius:50%;object-fit:cover}
+nav{display:flex;gap:26px}
+nav a{color:var(--muted);text-decoration:none;font-size:14px;padding:10px 0}
+nav a:hover{color:var(--ink)}
+
+/* hero */
+.hero{padding:56px 0 80px}
+.kicker{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-bottom:24px}
+.kicker img{width:108px;height:auto}
+.hero h1{font-size:clamp(40px,7.6vw,88px);letter-spacing:-.05em;line-height:1}
+.hero-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;margin-top:40px;align-items:start}
+.hero-grid p{font-size:19px;max-width:44ch}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.facts{display:grid;grid-template-columns:1fr 1fr;margin-top:40px}
+.facts div{padding:14px 12px 14px 0;border-top:1px solid var(--line)}
+.facts dt{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.facts dd{font-size:16px;font-weight:500;line-height:1.35;margin-top:4px}
+.collage{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start}
+.collage img{width:100%;border-radius:16px;box-shadow:0 24px 40px -28px rgba(49,40,73,.55)}
+.collage .c1{margin-top:56px}
+.collage .c3{margin-top:112px}
+.collage .mini{background:var(--ink);border-radius:30px;padding:7px;box-shadow:0 24px 40px -24px rgba(49,40,73,.6)}
+.collage .mini div{border-radius:24px;overflow:hidden;aspect-ratio:375/790}
+.collage .mini img{border-radius:0;box-shadow:none}
+
+.row{display:grid;grid-template-columns:180px minmax(0,1fr);gap:32px;padding:88px 0;border-top:1px solid var(--line)}
+.band{background:var(--mist);box-shadow:0 0 0 100vmax var(--mist);clip-path:inset(0 -100vmax);border-top:0}
+.band+section{border-top:0}
+#start .swatches i{border-color:var(--lilac)}
+#start{grid-template-columns:300px minmax(0,1fr);padding-block:112px}
+.lead{font-size:clamp(22px,2.8vw,34px);line-height:1.3;letter-spacing:-.02em;max-width:30ch}
+.lead+.lead{margin-top:22px}
+.swatches{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px}
+.swatches div{width:118px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.swatches i{display:block;height:72px;border-radius:12px;border:1px solid var(--line);margin-bottom:6px}
+.note{margin-top:20px;font-size:14px;color:var(--muted)}
+
+/* process */
+.problem{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:48px}
+.problem div{background:var(--mist);border-radius:18px;padding:24px}
+.problem h3{font-size:22px;margin-bottom:10px}
+.step{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;padding:40px 0;border-top:1px solid var(--line)}
+.step>b{font-size:28px;font-weight:500;color:var(--accent);line-height:1.2}
+.step h3{font-size:30px;margin-bottom:10px}
+.step p{max-width:60ch}
+.video{background:#D5D4D9;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#3F3E45;font-size:14px;text-align:center;padding:16px;min-height:190px}
+.clip{display:block;width:100%;height:auto;border-radius:14px;background:var(--ink);box-shadow:0 18px 36px -26px rgba(49,40,73,.55)}
+.clip-wide{margin-top:22px}
+.wide{width:100%;aspect-ratio:21/9;min-height:0;margin-top:22px}
+.cuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.cut{aspect-ratio:1;position:relative;border-radius:18px;background:#fff repeating-conic-gradient(#E6E2F3 0 25%,transparent 0 50%) 0 0/24px 24px;display:grid;place-items:center;overflow:hidden}
+.cut img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:8%}
+.media{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.picks{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;align-content:start}
+.picks img{border-radius:12px;width:100%;aspect-ratio:4/5;object-fit:cover}
+.build{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:14px;margin-top:22px;align-items:stretch}
+.build .wall{width:100%;border-radius:18px}
+.time{display:inline-flex;align-items:baseline;gap:10px;margin-top:18px;border:1px solid var(--lilac);border-radius:14px;padding:8px 16px}
+.time strong{white-space:nowrap;font-size:28px;font-weight:500;letter-spacing:-.03em}
+.time>span{font-size:14px;color:var(--muted)}
+
+/* ads */
+.block{padding:88px 0;border-top:1px solid var(--line)}
+.head{font-size:clamp(34px,5vw,60px);margin:14px 0 16px}
+.intro{max-width:60ch;font-size:18px}
+.ads-sec{display:grid;grid-template-columns:180px minmax(0,1fr);gap:32px;align-items:start;padding:96px 0}
+.ads-sec .head{margin-top:0}
+.ads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px 48px;margin-top:48px}
+.ad{min-width:0}
+.zoom{display:block;border:0;padding:0;background:none;border-radius:18px;overflow:hidden;width:100%;box-shadow:0 22px 40px -28px rgba(49,40,73,.55);transition:transform .35s,box-shadow .35s}
+.zoom img{width:100%}
+.info{padding-top:20px}
+.meta{display:flex;align-items:baseline;gap:12px}
+.no{font-size:36px;font-weight:300;line-height:1;letter-spacing:-.04em;color:var(--accent);font-variant-numeric:tabular-nums}
+.ad h3{font-size:24px;margin:10px 0 12px}
+.ad ul{list-style:none}
+.ad li{border-top:1px solid #CFC6F5;padding:9px 0;font-size:14px;line-height:1.5}
+
+/* emails */
+.tips{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:32px}
+.tips div{background:var(--mist);border-radius:18px;padding:20px 22px}
+.tips h3{font-size:19px;margin-bottom:6px}
+.tips p{font-size:14px}
+.pick{margin:40px 0 12px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tabs button{display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:2px solid var(--lilac);border-radius:18px;padding:12px 14px;line-height:1.3;min-height:72px;box-shadow:0 10px 20px -14px rgba(49,40,73,.55);transition:background-color .2s,color .2s,transform .2s,border-color .2s}
+.tabs b{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--mist);color:var(--ink);font-weight:600}
+.tabs span{flex:1;min-width:0}
+.tabs small{display:block;font-size:12px;color:var(--muted)}
+.tabs strong{font-weight:500;font-size:16px}
+.tabs svg{flex:none;color:var(--accent)}
+.tabs button:hover{transform:translateY(-2px);border-color:var(--accent)}
+.tabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.tabs button[aria-selected="true"] small{color:var(--lavender)}
+.tabs button[aria-selected="true"] svg{color:#fff;transform:rotate(90deg)}
+.tools{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:18px}
+.arrow{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:#fff;transition:background-color .2s}
+.arrow:hover{background:var(--accent)}
+.next{gap:10px}
+.mail{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:56px;margin-top:24px;background:var(--mist);border-radius:28px;padding:32px;align-items:center}
+.mail.wide-view{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:36px}
+.stage{min-width:0;display:flex;flex-direction:column;align-items:center}
+.switch{display:inline-flex;background:#fff;border-radius:99px;padding:4px}
+.switch button{border:0;background:none;border-radius:99px;min-height:40px;padding:0 18px;font-size:14px;font-weight:500}
+.switch button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.phone{background:var(--ink);border-radius:40px;padding:9px;width:min(270px,100%);box-shadow:0 30px 50px -32px rgba(49,40,73,.6)}
+.browser{width:100%;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 30px 50px -32px rgba(49,40,73,.6)}
+.browser i{display:block;height:30px;border-bottom:1px solid var(--line);background:radial-gradient(circle 5px at 16px 50%,var(--lavender) 98%,#0000),radial-gradient(circle 5px at 32px 50%,var(--lavender) 98%,#0000),radial-gradient(circle 5px at 48px 50%,var(--lavender) 98%,#0000)}
+.screen{overflow-y:auto;background:#fff;cursor:grab;touch-action:pan-y;scrollbar-width:thin;user-select:none}
+.phone .screen{border-radius:32px;aspect-ratio:375/760}
+.browser .screen{height:540px}
+.dragging,.dragging *{cursor:grabbing!important;scroll-snap-type:none!important}
+.shot{position:relative;container-type:inline-size}
+.shot img{width:100%;pointer-events:none}
+.sample{position:absolute;left:50%;transform:translate(-50%,-50%);white-space:nowrap;background:var(--ink);color:#fff;border-radius:99px;padding:.3em 1em;font-size:3cqw;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.hint{font-size:13px;color:var(--muted);text-align:center;margin-top:12px}
+.mail h3{font-size:34px;margin:8px 0 14px}
+.mail ul{list-style:none;margin:18px 0 24px}
+.mail li{padding:12px 0;border-top:1px solid var(--line)}
+.goal{font-size:19px;max-width:42ch}
+
+.plan{list-style:none;margin-top:28px}
+.plan li{padding:18px 0;border-top:1px solid var(--line);font-size:20px}
+
+.about{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:48px;align-items:start;background:var(--ink);color:#fff;border-radius:28px;padding:clamp(24px,4.5vw,56px);margin-bottom:40px}
+.about .label{color:var(--lavender)}
+.about h2{font-size:clamp(32px,4.4vw,52px);margin:16px 0 22px}
+.about p{max-width:56ch;color:var(--mist)}
+.about ul{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:28px 0 32px}
+.about li{border-top:1px solid rgba(217,210,255,.35);padding-top:12px;font-size:14px;line-height:1.45;color:var(--mist)}
+.about li strong{display:block;font-weight:500;font-size:19px;color:#fff;margin-bottom:4px}
+.about .cta{margin-top:0}
+.about .pill{border-color:#fff;color:#fff}
+.about .pill.fill{background:#fff;color:var(--ink)}
+.about .pill:hover{background:var(--lilac);border-color:var(--lilac);color:var(--ink)}
+.about :focus-visible{outline-color:#fff}
+.mailto{margin-top:18px;font-size:14px;overflow-wrap:anywhere}
+.portrait{width:170px;height:170px;object-fit:cover;border-radius:50%}
+footer.foot{padding:0 0 48px;font-size:13px;color:var(--muted)}
+footer.foot p{max-width:90ch}
+dialog{border:0;border-radius:18px;padding:0;width:min(640px,100% - 24px);max-height:92vh;margin:auto;overscroll-behavior:contain;background:#fff}
+dialog::backdrop{background:rgba(31,24,50,.8)}
+dialog .bar{position:sticky;top:0;z-index:2;display:flex;justify-content:flex-end;padding:8px;background:#fff}
+dialog img{width:100%}
+
+@media (max-width:1040px){
+  .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:920px){
+  .hero-grid{grid-template-columns:1fr;gap:40px}
+  .mail,.mail.wide-view{grid-template-columns:minmax(0,1fr);gap:28px;padding:18px}
+}
+@media (max-width:760px){
+  .ads-sec{grid-template-columns:minmax(0,1fr);gap:16px;padding:64px 0}
+  .ads{grid-template-columns:minmax(0,1fr);gap:48px;max-width:420px;margin-top:36px}
+  nav{display:none}
+  .hero{padding:32px 0 56px}
+  .collage{gap:8px}.collage img{border-radius:10px}.collage .c1{margin-top:28px}.collage .c3{margin-top:56px}
+  .collage .mini{border-radius:18px;padding:4px}.collage .mini div{border-radius:14px}
+  .row{grid-template-columns:minmax(0,1fr);padding:56px 0;gap:20px}
+  #start{grid-template-columns:minmax(0,1fr);padding-block:64px}
+  .wide{aspect-ratio:16/10}
+  .block{padding-top:56px}
+  .problem,.media,.build,.tips{grid-template-columns:minmax(0,1fr)}
+  .step{grid-template-columns:minmax(0,1fr)}
+  .cuts{gap:8px}
+  .tabs{gap:8px}.tabs button{gap:8px;padding:10px}.tabs svg{display:none}.tabs b{width:28px;height:28px}.tabs strong{font-size:14px}
+  .browser .screen{height:460px}
+  .about{grid-template-columns:1fr;gap:28px}
+  .about ul{grid-template-columns:1fr}
+  .portrait{order:-1;width:112px;height:112px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* ---------- motion ---------- */
+@media (hover:hover) and (pointer:fine){
+  body{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2732%27%20height%3D%2732%27%3E%3Cpath%20d%3D%27M3%202v21l5.6-5%203.4%208%204.4-1.9-3.4-7.8H21z%27%20fill%3D%27%23312849%27%20stroke%3D%27%23fff%27%20stroke-width%3D%271.8%27%20stroke-linejoin%3D%27round%27/%3E%3Cg%20transform%3D%27rotate%28-45%2023%2023%29%27%3E%3Crect%20x%3D%2719.5%27%20y%3D%2715%27%20width%3D%277%27%20height%3D%2716%27%20rx%3D%273.5%27%20fill%3D%27%23D9D2FF%27/%3E%3Cpath%20d%3D%27M19.5%2023v-4.5a3.5%203.5%200%200%201%207%200V23z%27%20fill%3D%27%23AF8EFF%27/%3E%3Crect%20x%3D%2719.5%27%20y%3D%2715%27%20width%3D%277%27%20height%3D%2716%27%20rx%3D%273.5%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%271.2%27/%3E%3C/g%3E%3C/svg%3E") 3 2,auto}
+  a,button{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2732%27%20height%3D%2732%27%3E%3Cpath%20d%3D%27M3%202v21l5.6-5%203.4%208%204.4-1.9-3.4-7.8H21z%27%20fill%3D%27%236D47C9%27%20stroke%3D%27%23fff%27%20stroke-width%3D%271.8%27%20stroke-linejoin%3D%27round%27/%3E%3Cg%20transform%3D%27rotate%28-45%2023%2023%29%27%3E%3Crect%20x%3D%2719.5%27%20y%3D%2715%27%20width%3D%277%27%20height%3D%2716%27%20rx%3D%273.5%27%20fill%3D%27%23AF8EFF%27/%3E%3Cpath%20d%3D%27M19.5%2023v-4.5a3.5%203.5%200%200%201%207%200V23z%27%20fill%3D%27%23312849%27/%3E%3Crect%20x%3D%2719.5%27%20y%3D%2715%27%20width%3D%277%27%20height%3D%2716%27%20rx%3D%273.5%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%271.2%27/%3E%3C/g%3E%3C/svg%3E") 3 2,pointer}
+}
+.progress{position:absolute;left:0;bottom:-2px;height:3px;width:100%;background:linear-gradient(90deg,var(--lilac),var(--accent));border-radius:99px;transform-origin:left;transform:scaleX(0)}
+.js .rv{opacity:0;translate:0 28px}
+.js .rv.in{opacity:1;translate:0 0;transition:opacity .7s ease var(--d,0ms),translate .8s cubic-bezier(.2,.8,.2,1) var(--d,0ms),transform .25s,box-shadow .25s,background-color .25s}
+.collage{position:relative}
+.collage>*{animation:float 7s ease-in-out infinite}
+.collage .mini{animation-delay:-2.3s}.collage .c3{animation-delay:-4.6s}
+.collage .pill-float{position:absolute;z-index:2;width:56px;right:25%;top:-12px;box-shadow:none;border-radius:0;rotate:24deg;filter:drop-shadow(0 14px 14px rgba(49,40,73,.3));animation:float 5s ease-in-out -1s infinite;transition:rotate .5s}
+.collage .pill-float:hover{rotate:-160deg}
+@keyframes float{50%{transform:translateY(-12px)}}
+@keyframes pop{0%{opacity:0;transform:translateY(10px)}}
+.mail:not([hidden]){animation:pop .45s ease}
+@keyframes ring{0%,70%,100%{rotate:0deg}75%,85%{rotate:-7deg}80%,90%{rotate:7deg}}
+.video svg{transition:scale .25s}.video:hover svg{scale:1.18}
+.cut img{transition:scale .35s,rotate .35s}
+.cut:hover img{scale:1.12;rotate:-6deg}
+.picks img,.swatches i,.tips div,.problem div,.portrait,.wall,.pill,.plan li{transition:transform .25s,box-shadow .25s,background-color .25s,color .25s,padding .25s}
+@media (hover:hover){
+  .picks img:hover{transform:scale(1.04) rotate(-1.5deg)}
+  .swatches div:hover i{transform:translateY(-10px) rotate(-4deg)}
+  .problem div:hover,.tips div:hover{transform:translateY(-6px);box-shadow:0 18px 30px -22px rgba(49,40,73,.6)}
+  .ad:hover .zoom{transform:translateY(-6px);box-shadow:0 32px 48px -28px rgba(49,40,73,.6)}
+  .ad:hover .zoom img{scale:1.02}
+  #ad-4:hover .no{display:inline-block;animation:ring 1.6s infinite}
+  .wall:hover{transform:scale(1.02)}
+  .pill:hover{transform:translateY(-2px)}
+  .next:hover svg,.arrow:hover svg{translate:3px 0}
+  .arrow[aria-label="Previous email"]:hover svg{translate:-3px 0}
+  .plan li:hover{padding-left:16px}
+  .portrait:hover{transform:scale(1.08) rotate(3deg)}
+}
+.zoom img{transition:scale .4s,opacity .2s}
+.next svg,.arrow svg{transition:translate .2s}
+@media (prefers-reduced-motion:reduce){.collage>*,.collage .pill-float,.mail:not([hidden]),#ad-4:hover .no{animation:none}.js .rv{opacity:1;translate:none}}
+.step .media,.step .build{display:block}
+.step .picks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.step .wall{display:block;width:100%;height:auto;margin-top:16px}
+@media(max-width:760px){.step .picks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<meta name="description" content="An independent concept for Winona supplements: four ads and a four-email flow by Erick Dahlke.">
+<meta property="og:type" content="website"><meta property="og:title" content="Winona ad and email study by Erick Dahlke"><meta property="og:description" content="An independent concept for Winona supplements: four ads and a four-email flow by Erick Dahlke."><meta property="og:url" content="https://erickdahlke.vercel.app/case-studies/winona/"><meta property="og:image" content="https://erickdahlke.vercel.app/case-studies/winona/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap">
+  <a class="who" href="#main"><img src="/case-studies/winona/img/erick.webp" alt="" width="600" height="600">Erick Dahlke</a>
+  <nav aria-label="Sections"><a href="#start">Starting point</a><a href="#process">Process</a><a href="#ads">The ads</a><a href="#emails">The emails</a><a href="#next">Next steps</a></nav>
+  <a class="pill fill" href="#about">Let’s talk</a>
+</div><span class="progress" aria-hidden="true"></span></header>
+
+<main id="main">
+<section class="hero wrap">
+  <div class="kicker"><img src="/case-studies/winona/img/winona.svg" alt="Winona" width="120" height="16"><span class="label">Independent case study, not affiliated with Winona</span></div>
+  <h1>How I’d build ads that perform without losing the look.</h1>
+  <div class="hero-grid">
+    <div>
+      <p>I took Winona’s supplement line and built ad creatives and an email flow on the brand’s own identity and packaging. AI handled the image testing. The decisions stayed with me.</p>
+      <div class="cta"><a class="pill fill" href="#ads">See the ads</a><a class="pill" href="#emails">See the emails</a></div>
+      <dl class="facts">
+        <div><dt>Brand</dt><dd>Winona, supplements</dd></div>
+        <div><dt>My role</dt><dd>Art direction, ad and email design</dd></div>
+        <div><dt>Deliverables</dt><dd>4 ads and a 4-email flow</dd></div>
+        <div><dt>Turnaround</dt><dd>Less than a day</dd></div>
+      </dl>
+    </div>
+    <div class="collage">
+      <img class="pill-float" src="/case-studies/winona/img/cut-capsule.webp" alt="" width="241" height="569">
+      <img class="c1" src="/case-studies/winona/img/ad-multiform.jpg" width="1080" height="1350" alt="Ad: Multi-form magnesium, open bottle with capsules">
+      <div class="mini"><div><img src="/case-studies/winona/img/email1-mobile.jpg" width="750" height="3364" alt="Welcome email on a phone"></div></div>
+      <img class="c3" src="/case-studies/winona/img/ad-calling.jpg" width="1080" height="1350" alt="Ad: Your routine is calling, woman holding a calcium bottle">
+    </div>
+  </div>
+</section>
+
+<section class="row wrap band" id="start">
+  <h2 class="label">The starting point</h2>
+  <div>
+    <p class="lead">I started on Winona’s own site. Before drawing anything, I wanted to understand how the brand already looks and talks.</p>
+    <p class="lead">Calm lilac, deep purple, plain language. So I did not invent a new identity. The job was to make more out of the one they have.</p>
+    <div class="swatches">
+      <div><i style="background:#312849"></i>Deep purple<br>#312849</div>
+      <div><i style="background:#5E4F86"></i>Plum<br>#5E4F86</div>
+      <div><i style="background:#AF8EFF"></i>Lilac<br>#AF8EFF</div>
+      <div><i style="background:#D9D2FF"></i>Lavender<br>#D9D2FF</div>
+      <div><i style="background:#EDE8FF"></i>Mist<br>#EDE8FF</div>
+    </div>
+    <p class="note">Brand typeface: Atten New. Work Sans stands in for it here.</p>
+  </div>
+</section>
+
+<section class="row wrap" id="process">
+  <h2 class="label">Process</h2>
+  <div>
+    <div class="problem">
+      <div><h3>The problem</h3><p>Too many ads are designed to look beautiful first and perform second. Some look great and still do not work.</p></div>
+      <div><h3>The challenge</h3><p>Make ads fast enough to test, that still look like the brand. A quick, on-brand ad that gets tested can engage better than a heavily produced one.</p></div>
+      <div><h3>My approach</h3><p>A process built for speed, flow and good looks, so time does not go into polishing ads that may never convert.</p></div>
+    </div>
+
+    <div class="step"><b>01</b><div>
+      <h3>Prepare the files</h3>
+      <p>I started by getting the product files ready and cutting elements out of their backgrounds, so they can move between layouts.</p>
+      <video class="clip clip-wide" src="/case-studies/winona/img/v-prep.mp4" poster="/case-studies/winona/img/v-prep.jpg" width="1280" height="662" muted loop playsinline controls preload="metadata" aria-label="Screen recording: preparing the product files in Figma"></video>
+      <div class="cuts">
+        <div class="cut"><img src="/case-studies/winona/img/cut-bottle.webp" alt="Magnesium Blend bottle with no background" loading="lazy" width="304" height="600"></div>
+        <div class="cut"><img src="/case-studies/winona/img/cut-capsule.webp" alt="Open capsule with powder, no background" loading="lazy" width="241" height="569"></div>
+        <div class="cut"><img src="/case-studies/winona/img/cut-group.webp" alt="Three bottles and loose capsules, no background" loading="lazy" width="503" height="600"></div>
+      </div>
+    </div></div>
+
+    <div class="step"><b>02</b><div>
+      <h3>Test fast with AI</h3>
+      <p>I tried many scenes, lights and people, and dropped most of them. The point is to reach good options quickly.</p>
+      <div class="media">
+        <video class="clip clip-wide" src="/case-studies/winona/img/v-ai.mp4" poster="/case-studies/winona/img/v-ai.jpg" width="1280" height="602" muted loop playsinline controls preload="metadata" aria-label="Screen recording: testing AI images in Magnific"></video>
+        <div class="picks">
+          <img src="/case-studies/winona/img/photo-welcome.jpg" alt="Woman holding a Magnesium Blend bottle next to her face" loading="lazy" width="720" height="900">
+          <img src="/case-studies/winona/img/photo-bedroom.jpg" alt="Woman sitting on a bed looking at a bottle" loading="lazy" width="720" height="900">
+          <img src="/case-studies/winona/img/photo-morning.jpg" alt="Woman stretching in bed behind a bottle and a glass of water" loading="lazy" width="720" height="900">
+          <img src="/case-studies/winona/img/photo-calcium.jpg" alt="Smiling woman holding a Calcium bottle" loading="lazy" width="720" height="900">
+        </div>
+      </div>
+    </div></div>
+
+    <div class="step"><b>03</b><div>
+      <h3>Build the ads</h3>
+      <p>With the images in hand, I laid out many versions in Figma and picked <a href="#ads">four to test first</a>. The winners can then become many more.</p>
+      <div class="time"><strong><span id="mins">30</span> min</strong><span>building the ads</span></div>
+      <div class="build">
+        <video class="clip clip-wide" src="/case-studies/winona/img/v-ads.mp4" poster="/case-studies/winona/img/v-ads.jpg" width="1280" height="644" muted loop playsinline controls preload="metadata" aria-label="Screen recording: building the ads in Figma"></video>
+        <img class="wall" src="/case-studies/winona/img/ad-wall.jpg" alt="Grid with twelve ad versions built for Winona" loading="lazy" width="1530" height="1422">
+      </div>
+    </div></div>
+
+    <div class="step"><b>04</b><div>
+      <h3>Write the emails</h3>
+      <p>Then I built a <a href="#emails">four-email flow</a>, from welcome to routine, designed for phone and desktop.</p>
+      <video class="clip clip-wide" src="/case-studies/winona/img/v-emails.mp4" poster="/case-studies/winona/img/v-emails.jpg" width="1280" height="644" muted loop playsinline controls preload="metadata" aria-label="Screen recording: building the emails in Figma"></video>
+    </div></div>
+  </div>
+</section>
+
+<section class="block wrap band ads-sec" id="ads">
+  <p class="label">The ads</p>
+  <div>
+  <h2 class="head">Four ads, four angles.</h2>
+  <p class="intro">Each one tests a different reason to stop scrolling. Select an ad to see it larger.</p>
+  <div class="ads">
+    <article class="ad" id="ad-1">
+      <button class="zoom" type="button" data-full="/case-studies/winona/img/ad-multiform.jpg" aria-label="Enlarge ad 01"><img src="/case-studies/winona/img/ad-multiform.jpg" alt="Multi-form magnesium ad" loading="lazy" width="1080" height="1350"></button>
+      <div class="info"><p class="meta"><span class="no">01</span><span class="label">What’s inside</span></p><h3>Multi-form magnesium</h3>
+        <ul><li>The forms sit around the bottle, readable at a glance.</li><li>Loose capsules make the product feel physical.</li><li>One headline, one callout: Active B6.</li></ul></div>
+    </article>
+    <article class="ad" id="ad-2">
+      <button class="zoom" type="button" data-full="/case-studies/winona/img/ad-ritual.jpg" aria-label="Enlarge ad 02"><img src="/case-studies/winona/img/ad-ritual.jpg" alt="Balance, made a ritual ad" loading="lazy" width="1080" height="1350"></button>
+      <div class="info"><p class="meta"><span class="no">02</span><span class="label">The habit</span></p><h3>Balance, made a ritual</h3>
+        <ul><li>It sells the routine, not the ingredient list.</li><li>One lit day on a week strip says “every day”.</li><li>The lilac line carries the message.</li></ul></div>
+    </article>
+    <article class="ad" id="ad-3">
+      <button class="zoom" type="button" data-full="/case-studies/winona/img/ad-women.jpg" aria-label="Enlarge ad 03"><img src="/case-studies/winona/img/ad-women.jpg" alt="Formulated for women ad" loading="lazy" width="1080" height="1350"></button>
+      <div class="info"><p class="meta"><span class="no">03</span><span class="label">Who it’s for</span></p><h3>Formulated for women</h3>
+        <ul><li>Product, capsules, person and pack in one frame.</li><li>The purple tile says who it is for first.</li><li>“Shop now” closes it for a conversion test.</li></ul></div>
+    </article>
+    <article class="ad" id="ad-4">
+      <button class="zoom" type="button" data-full="/case-studies/winona/img/ad-calling.jpg" aria-label="Enlarge ad 04"><img src="/case-studies/winona/img/ad-calling.jpg" alt="Your routine is calling ad" loading="lazy" width="1080" height="1350"></button>
+      <div class="info"><p class="meta"><span class="no">04</span><span class="label">Pattern break</span></p><h3>Your routine is calling</h3>
+        <ul><li>It borrows the incoming-call screen, read in a second.</li><li>A mature model and a big smile keep it warm.</li><li>For Meta, “Accept” becomes a plain caption, not a fake button.</li></ul></div>
+    </article>
+  </div>
+  </div>
+</section>
+
+<section class="block wrap" id="emails">
+  <p class="label">The emails</p>
+  <h2 class="head">A four-email flow.</h2>
+  <p class="intro">From the first hello to a daily routine. Choose phone or desktop, then scroll or drag to read.</p>
+  <div class="tips">
+    <div><h3>One email, one job</h3><p>Each message has a single goal, and every button serves it.</p></div>
+    <div><h3>Product up front</h3><p>Image, headline and button come before the details.</p></div>
+    <div><h3>Only real proof</h3><p>No made-up offers. Where I had no verified review, it is marked as sample text.</p></div>
+  </div>
+
+  <p class="pick label" id="pick">Click an email to preview it</p>
+  <div class="tabs" role="tablist" aria-labelledby="pick">
+    <button type="button" role="tab" id="t1" aria-controls="m1" aria-selected="true"><b>1</b><span><small>Day 0</small><strong>Welcome</strong></span><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button type="button" role="tab" id="t2" aria-controls="m2" aria-selected="false" tabindex="-1"><b>2</b><span><small>Day 2</small><strong>Meet the formulas</strong></span><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button type="button" role="tab" id="t3" aria-controls="m3" aria-selected="false" tabindex="-1"><b>3</b><span><small>Day 5</small><strong>Magnesium Blend</strong></span><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button type="button" role="tab" id="t4" aria-controls="m4" aria-selected="false" tabindex="-1"><b>4</b><span><small>Day 8</small><strong>Your routine</strong></span><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+
+  <div class="mail" role="tabpanel" id="m1" aria-labelledby="t1">
+    <div class="stage">
+      <div class="tools"><button class="arrow" type="button" data-step="3" aria-label="Previous email"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M15 9H3M8 4L3 9l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="switch" role="group" aria-label="Preview size"><button type="button" data-view="mobile" aria-pressed="true">Mobile</button><button type="button" data-view="desktop" aria-pressed="false">Desktop</button></div><button class="arrow" type="button" data-step="1" aria-label="Next email"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      <div class="phone" data-is="mobile"><div class="screen" data-drag="y" tabindex="0" role="region" aria-label="Email 1, mobile version"><div class="shot"><img src="/case-studies/winona/img/email1-mobile.jpg" alt="Welcome email: Welcome to Winona, button Meet the formulas, the four-product lineup" loading="lazy" width="750" height="3364"></div></div></div>
+      <div class="browser" data-is="desktop" hidden><i aria-hidden="true"></i><div class="screen" data-drag="y" tabindex="0" role="region" aria-label="Email 1, desktop version"><div class="shot"><img src="/case-studies/winona/img/email1-desktop.jpg" alt="Welcome email, desktop version" loading="lazy" width="1200" height="3764"></div></div></div>
+      <p class="hint">Scroll or drag to read</p>
+    </div>
+    <div><p class="label">Email 01 · Day 0</p><h3>Welcome</h3><p class="goal">Say who the brand is and point to the next step.</p>
+      <ul><li>A face and the bottle open it, so it feels personal from the first second.</li><li>Four quick facts in one band: vegan, gluten free, third-party tested, made in the USA.</li><li>The full lineup closes it and sets up email 2.</li></ul>
+      <button class="pill fill next" type="button" data-go="1">Next: Meet the formulas <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+  </div>
+
+  <div class="mail" role="tabpanel" id="m2" aria-labelledby="t2" hidden>
+    <div class="stage">
+      <div class="tools"><button class="arrow" type="button" data-step="0" aria-label="Previous email"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M15 9H3M8 4L3 9l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="switch" role="group" aria-label="Preview size"><button type="button" data-view="mobile" aria-pressed="true">Mobile</button><button type="button" data-view="desktop" aria-pressed="false">Desktop</button></div><button class="arrow" type="button" data-step="2" aria-label="Next email"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      <div class="phone" data-is="mobile"><div class="screen" data-drag="y" tabindex="0" role="region" aria-label="Email 2, mobile version"><div class="shot"><img src="/case-studies/winona/img/email2-mobile.jpg" alt="Meet the formulas email: Which one is yours, four product cards" loading="lazy" width="750" height="6334"></div></div></div>
+      <div class="browser" data-is="desktop" hidden><i aria-hidden="true"></i><div class="screen" data-drag="y" tabindex="0" role="region" aria-label="Email 2, desktop version"><div class="shot"><img src="/case-studies/winona/img/email2-desktop.jpg" alt="Meet the formulas email, desktop version" loading="lazy" width="1200" height="4570"></div></div></div>
+      <p class="hint">Scroll or drag to read</p>
+    </div>
+    <div><p class="label">Email 02 · Day 2</p><h3>Meet the formulas</h3><p class="goal">Help the reader pick a first product.</p>
+      <ul><li>One card per formula, each with one line based on the store’s own copy.</li><li>Every card has its own button, so there is no scrolling back up.</li><li>“Not sure where to start?” gives the undecided a way in.</li></ul>
+      <button class="pill fill next" type="button" data-go="2">Next: Magnesium Blend <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+  </div>
+
+  <div class="mail" role="tabpanel" id="m3" aria-labelledby="t3" hidden>
+    <div class="stage">
+      <div class="tools"><button class="arrow" type="button" data-step="1" aria-label="Previous email"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M15 9H3M8 4L3 9l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="switch" role="group" aria-label="Preview size"><button type="button" data-view="mobile" aria-pressed="true">Mobile</button><button type="button" data-view="desktop" aria-pressed="false">Desktop</button></div><button class="arrow" type="button" data-step="3" aria-label="Next email"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      <div class="phone" data-is="mobile"><div class="screen" data-drag="y" tabindex="0" role="region" aria-label="Email 3, mobile version"><div class="shot"><img src="/case-studies/winona/img/email3-mobile.jpg" alt="Magnesium Blend email: Slow down, your way, the magnesium forms and a sample review" loading="lazy" width="750" height="4460"><span class="sample" style="top:62.9%">Sample text, not a real review</span></div></div></div>
+      <div class="browser" data-is="desktop" hidden><i aria-hidden="true"></i><div class="screen" data-drag="y" tabindex="0" role="region" aria-label="Email 3, desktop version"><div class="shot"><img src="/case-studies/winona/img/email3-desktop.jpg" alt="Magnesium Blend email, desktop version" loading="lazy" width="1200" height="5016"><span class="sample" style="top:72%">Sample text, not a real review</span></div></div></div>
+      <p class="hint">Scroll or drag to read</p>
+    </div>
+    <div><p class="label">Email 03 · Day 5</p><h3>Magnesium Blend</h3><p class="goal">Go deep on one product.</p>
+      <ul><li>The forms become simple chips, easy to scan.</li><li>A close shot of the capsules in hand shows what arrives.</li><li>A review slot holds the place for real customer proof.</li></ul>
+      <button class="pill fill next" type="button" data-go="3">Next: Your routine <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+  </div>
+
+  <div class="mail" role="tabpanel" id="m4" aria-labelledby="t4" hidden>
+    <div class="stage">
+      <div class="tools"><button class="arrow" type="button" data-step="2" aria-label="Previous email"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M15 9H3M8 4L3 9l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="switch" role="group" aria-label="Preview size"><button type="button" data-view="mobile" aria-pressed="true">Mobile</button><button type="button" data-view="desktop" aria-pressed="false">Desktop</button></div><button class="arrow" type="button" data-step="0" aria-label="Next email"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      <div class="phone" data-is="mobile"><div class="screen" data-drag="y" tabindex="0" role="region" aria-label="Email 4, mobile version"><div class="shot"><img src="/case-studies/winona/img/email4-mobile.jpg" alt="Your routine email: Make it a ritual, three steps and trust badges" loading="lazy" width="750" height="4834"></div></div></div>
+      <div class="browser" data-is="desktop" hidden><i aria-hidden="true"></i><div class="screen" data-drag="y" tabindex="0" role="region" aria-label="Email 4, desktop version"><div class="shot"><img src="/case-studies/winona/img/email4-desktop.jpg" alt="Your routine email, desktop version" loading="lazy" width="1200" height="5194"></div></div></div>
+      <p class="hint">Scroll or drag to read</p>
+    </div>
+    <div><p class="label">Email 04 · Day 8</p><h3>Your routine</h3><p class="goal">Turn a first purchase into a habit.</p>
+      <ul><li>Three numbered steps make “build a routine” concrete.</li><li>Trust badges sit near the end, where doubts show up.</li><li>One last button to browse all four formulas.</li></ul>
+      <button class="pill fill next" type="button" data-go="0">Back to Welcome <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+  </div>
+  <p class="note">Send days are a suggestion, not tested data.</p>
+</section>
+
+<section class="row wrap" id="next">
+  <h2 class="label">With a real brief</h2>
+  <div>
+    <p class="lead">This is a case study, so there are no results to report yet. Here is what I would do with a real brief.</p>
+    <ul class="plan">
+      <li>Run the four ads against each other and keep the winning angle.</li>
+      <li>Turn that winner into a larger set of variations.</li>
+      <li>Add real reviews and real offers to the emails.</li>
+      <li>Build abandoned cart and post-purchase flows in Klaviyo.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="wrap" id="about">
+  <div class="about">
+    <div>
+      <p class="label">About me</p>
+      <h2>Liked this case study? Coffee’s on the table.</h2>
+      <p>I’m Erick, a senior graphic designer based in Brazil, with 7+ years across agencies, B2B, B2C and DTC companies and my own projects. My ground is ads and brand design, with strong hands-on AI skills that make my work sharper.</p>
+      <ul>
+        <li><strong>7+ years</strong>in design, with 60+ brands</li>
+        <li><strong>+$4.4M</strong>more annual revenue in the year of a rebrand my work supported</li>
+        <li><strong>300K+</strong>followers gained across profiles where my content was part of the work</li>
+      </ul>
+      <div class="cta">
+        <a class="pill fill" href="mailto:erick.dahlke@hotmail.com?subject=Let%E2%80%99s%20talk">Email me</a>
+        <a class="pill" href="https://erickdahlke.vercel.app/" target="_blank" rel="noopener">See my portfolio</a>
+        <a class="pill" href="https://www.linkedin.com/in/erick-dahlke-5a23523b3" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <p class="mailto">erick.dahlke@hotmail.com</p>
+    </div>
+    <img class="portrait" src="/case-studies/winona/img/erick.webp" alt="Portrait of Erick Dahlke" loading="lazy" width="600" height="600">
+  </div>
+</section>
+</main>
+
+<footer class="wrap foot"><p>Independent portfolio case study. Not affiliated with, endorsed by or made for Winona. The Winona name, logo and packaging belong to their owner. Photos were generated with AI, so small label text should be checked against the real pack before any use. Supplement statements have not been evaluated by the Food and Drug Administration. These products are not intended to diagnose, treat, cure, or prevent any disease.</p></footer>
+
+<dialog aria-label="Larger view">
+  <div class="bar"><button class="pill" type="button" id="close">Close</button></div>
+  <img alt="" id="big">
+</dialog>
+
+<script>
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+/* larger view for ads */
+const d=document.querySelector('dialog'),big=document.getElementById('big');
+$$('[data-full]').forEach(b=>b.addEventListener('click',()=>{big.src=b.dataset.full;big.alt=b.querySelector('img').alt;d.showModal();d.scrollTop=0}));
+document.getElementById('close').addEventListener('click',()=>d.close());
+d.addEventListener('click',e=>{if(e.target===d)d.close()});
+
+/* email tabs */
+const tabs=$$('[role="tab"]'),panels=$$('[role="tabpanel"]');
+function show(i,focus){
+  tabs.forEach((t,n)=>{t.setAttribute('aria-selected',n===i);t.tabIndex=n===i?0:-1;panels[n].hidden=n!==i});
+  if(focus)tabs[i].focus();
+}
+tabs.forEach((t,i)=>{
+  t.addEventListener('click',()=>show(i));
+  t.addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();show((i+k+4)%4,true)}});
+});
+$$('[data-go]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.go;show(i);tabs[i].focus({preventScroll:true});tabs[0].scrollIntoView({block:'start'});window.scrollBy(0,-96)}));
+$$('[data-step]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.step,label=b.getAttribute('aria-label');show(i);panels[i].querySelector(`.arrow[aria-label="${label}"]`).focus({preventScroll:true})}));
+
+/* mobile / desktop switch, kept across emails */
+$$('[data-view]').forEach(b=>b.addEventListener('click',()=>{
+  const v=b.dataset.view;
+  panels.forEach(p=>{
+    $$('[data-view]',p).forEach(x=>x.setAttribute('aria-pressed',x.dataset.view===v));
+    $$('[data-is]',p).forEach(x=>x.hidden=x.dataset.is!==v);
+    p.classList.toggle('wide-view',v==='desktop');
+  });
+}));
+
+/* mouse drag to scroll; touch already scrolls natively */
+$$('[data-drag]').forEach(el=>{
+  const x=el.dataset.drag==='x';let start=null,from=0,moved=false;
+  el.addEventListener('dragstart',e=>e.preventDefault());
+  el.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;start=x?e.clientX:e.clientY;from=x?el.scrollLeft:el.scrollTop;moved=false});
+  el.addEventListener('pointermove',e=>{
+    if(start===null)return;
+    const delta=(x?e.clientX:e.clientY)-start;
+    if(!moved&&Math.abs(delta)<5)return;
+    if(!moved){moved=true;el.setPointerCapture(e.pointerId);el.classList.add('dragging')}
+    el[x?'scrollLeft':'scrollTop']=from-delta;
+  });
+  const end=()=>{start=null;el.classList.remove('dragging')};
+  el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);el.addEventListener('lostpointercapture',end);
+  el.addEventListener('pointerleave',()=>{if(!moved)start=null});
+  el.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
+});
+
+/* motion: reveal on scroll, progress bar, minute counter */
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const bar=document.querySelector('.progress');
+const prog=()=>{const h=document.documentElement.scrollHeight-innerHeight;bar.style.transform=`scaleX(${h>0?scrollY/h:0})`};
+addEventListener('scroll',prog,{passive:true});prog();
+if(!calm&&'IntersectionObserver'in window){
+  const els=$$('.row>.label,.lead,.swatches div,.problem div,.step>b,.step>div>*,.block>.label,.head,.intro,.ad,.tips div,.pick,.tabs button,.plan li,.about>*');
+  const io=new IntersectionObserver(list=>list.forEach(x=>{
+    if(!x.isIntersecting)return;
+    const el=x.target;el.classList.add('in');io.unobserve(el);
+    setTimeout(()=>{el.classList.remove('rv','in')},1600);
+    const m=el.querySelector('#mins');
+    if(m){const t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/1100);m.textContent=Math.round(30*k);if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+  }),{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(el=>{el.style.setProperty('--d',([...el.parentElement.children].indexOf(el)%6)*90+'ms');el.classList.add('rv');io.observe(el)});
+  document.documentElement.classList.add('js');
+}
+// clips play only while on screen
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const io=new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()}),{threshold:.5});document.querySelectorAll('.clip').forEach(v=>io.observe(v))}
+</script>
+</body>
+</html>
