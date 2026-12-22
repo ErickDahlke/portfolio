@@ -4,7 +4,17 @@
 <meta charset="utf-8">
 <title>Winona ad and email study by Erick Dahlke</title>
 <meta name="claude:search" content="A design case study page by Erick Dahlke: four numbered ads and a four-email flow made as an independent concept for Winona supplements. Shows the process, an ad wall, mobile and desktop email previews, and an about section.">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<script>
+/* every visit starts at the top, even after a reload or a link ending in #section */
+if('scrollRestoration'in history)history.scrollRestoration='manual';
+try{if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+const toTop=()=>scrollTo({top:0,left:0,behavior:'instant'});
+addEventListener('DOMContentLoaded',toTop);addEventListener('pageshow',toTop);
+/* no pinch zoom (iOS Safari ignores the viewport setting) */
+['gesturestart','gesturechange'].forEach(k=>document.addEventListener(k,e=>e.preventDefault(),{passive:false}));
+document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+</script>
 <meta name="theme-color" content="#F7F5FE">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,6 +52,7 @@ nav a:hover{color:var(--ink)}
 .kicker{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-bottom:24px}
 .kicker img{width:108px;height:auto}
 .hero h1{font-size:clamp(40px,7.6vw,88px);letter-spacing:-.05em;line-height:1}
+.hero h1 .hl{color:var(--accent)}
 .hero-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;margin-top:40px;align-items:start}
 .hero-grid p{font-size:19px;max-width:44ch}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
@@ -248,6 +259,23 @@ dialog img{width:100%}
 .step .picks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
 .step .wall{display:block;width:100%;height:auto;margin-top:16px}
 @media(max-width:760px){.step .picks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* entrance, active nav, touch feedback */
+@keyframes rise{from{opacity:0;translate:0 22px}}
+.hero .kicker,.hero h1,.hero-grid>div:first-child>*,.hero .collage{animation:rise .8s cubic-bezier(.2,.8,.2,1) backwards}
+.hero h1{animation-delay:80ms}.hero-grid>div:first-child>*:nth-child(1){animation-delay:200ms}.hero-grid>div:first-child>*:nth-child(2){animation-delay:280ms}.hero-grid>div:first-child>*:nth-child(3){animation-delay:360ms}.hero .collage{animation-delay:300ms}
+header nav a{position:relative}
+header nav a::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:2px;border-radius:2px;background:var(--accent);transform:scaleX(0);transition:transform .25s}
+header nav a[aria-current]{color:var(--ink)}
+header nav a[aria-current]::after,header nav a:hover::after{transform:scaleX(1)}
+.pill,.tabs button,.arrow,.zoom,.toggle button{touch-action:manipulation}
+.pill:active,.tabs button:active,.arrow:active,[data-view]:active,.zoom:active{scale:.96}
+dialog[open]{animation:pop .3s ease}
+.about li strong{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){.hero .kicker,.hero h1,.hero-grid>div:first-child>*,.hero .collage,dialog[open]{animation:none}}
+.who,.skip{min-height:44px}
+.skip{display:inline-flex;align-items:center}
+html,body{overflow-x:clip}
+html{touch-action:pan-x pan-y}
 </style>
 <meta name="description" content="An independent concept for Winona supplements: four ads and a four-email flow by Erick Dahlke.">
 <meta property="og:type" content="website"><meta property="og:title" content="Winona ad and email study by Erick Dahlke"><meta property="og:description" content="An independent concept for Winona supplements: four ads and a four-email flow by Erick Dahlke."><meta property="og:url" content="https://erickdahlke.vercel.app/case-studies/winona/"><meta property="og:image" content="https://erickdahlke.vercel.app/case-studies/winona/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
@@ -264,7 +292,7 @@ dialog img{width:100%}
 <main id="main">
 <section class="hero wrap">
   <div class="kicker"><img src="/case-studies/winona/img/winona.svg" alt="Winona" width="120" height="16"><span class="label">Independent case study, not affiliated with Winona</span></div>
-  <h1>How I’d build ads that perform without losing the look.</h1>
+  <h1>How I’d build ads that <span class="hl">perform without losing the look.</span></h1>
   <div class="hero-grid">
     <div>
       <p>I took Winona’s supplement line and built ad creatives and an email flow on the brand’s own identity and packaging. AI handled the image testing. The decisions stayed with me.</p>
@@ -272,7 +300,7 @@ dialog img{width:100%}
       <dl class="facts">
         <div><dt>Brand</dt><dd>Winona, supplements</dd></div>
         <div><dt>My role</dt><dd>Art direction, ad and email design</dd></div>
-        <div><dt>Deliverables</dt><dd>4 ads and a 4-email flow</dd></div>
+        <div><dt>Deliverables</dt><dd>4 ads and a <span style="white-space:nowrap">4-email</span> flow</dd></div>
         <div><dt>Turnaround</dt><dd>Less than a day</dd></div>
       </dl>
     </div>
@@ -313,7 +341,7 @@ dialog img{width:100%}
     <div class="step"><b>01</b><div>
       <h3>Prepare the files</h3>
       <p>I started by getting the product files ready and cutting elements out of their backgrounds, so they can move between layouts.</p>
-      <video class="clip clip-wide" src="/case-studies/winona/img/v-prep.mp4" poster="/case-studies/winona/img/v-prep.jpg" width="1280" height="662" muted loop playsinline controls preload="metadata" aria-label="Screen recording: preparing the product files in Figma"></video>
+      <video class="clip clip-wide" src="/case-studies/winona/img/v-prep.mp4" poster="/case-studies/winona/img/v-prep.jpg" width="1280" height="662" muted loop playsinline controls preload="none" aria-label="Screen recording: preparing the product files in Figma"></video>
       <div class="cuts">
         <div class="cut"><img src="/case-studies/winona/img/cut-bottle.webp" alt="Magnesium Blend bottle with no background" loading="lazy" width="304" height="600"></div>
         <div class="cut"><img src="/case-studies/winona/img/cut-capsule.webp" alt="Open capsule with powder, no background" loading="lazy" width="241" height="569"></div>
@@ -325,7 +353,7 @@ dialog img{width:100%}
       <h3>Test fast with AI</h3>
       <p>I tried many scenes, lights and people, and dropped most of them. The point is to reach good options quickly.</p>
       <div class="media">
-        <video class="clip clip-wide" src="/case-studies/winona/img/v-ai.mp4" poster="/case-studies/winona/img/v-ai.jpg" width="1280" height="602" muted loop playsinline controls preload="metadata" aria-label="Screen recording: testing AI images in Magnific"></video>
+        <video class="clip clip-wide" src="/case-studies/winona/img/v-ai.mp4" poster="/case-studies/winona/img/v-ai.jpg" width="1280" height="602" muted loop playsinline controls preload="none" aria-label="Screen recording: testing AI images in Magnific"></video>
         <div class="picks">
           <img src="/case-studies/winona/img/photo-welcome.jpg" alt="Woman holding a Magnesium Blend bottle next to her face" loading="lazy" width="720" height="900">
           <img src="/case-studies/winona/img/photo-bedroom.jpg" alt="Woman sitting on a bed looking at a bottle" loading="lazy" width="720" height="900">
@@ -340,7 +368,7 @@ dialog img{width:100%}
       <p>With the images in hand, I laid out many versions in Figma and picked <a href="#ads">four to test first</a>. The winners can then become many more.</p>
       <div class="time"><strong><span id="mins">30</span> min</strong><span>building the ads</span></div>
       <div class="build">
-        <video class="clip clip-wide" src="/case-studies/winona/img/v-ads.mp4" poster="/case-studies/winona/img/v-ads.jpg" width="1280" height="644" muted loop playsinline controls preload="metadata" aria-label="Screen recording: building the ads in Figma"></video>
+        <video class="clip clip-wide" src="/case-studies/winona/img/v-ads.mp4" poster="/case-studies/winona/img/v-ads.jpg" width="1280" height="644" muted loop playsinline controls preload="none" aria-label="Screen recording: building the ads in Figma"></video>
         <img class="wall" src="/case-studies/winona/img/ad-wall.jpg" alt="Grid with twelve ad versions built for Winona" loading="lazy" width="1530" height="1422">
       </div>
     </div></div>
@@ -348,7 +376,7 @@ dialog img{width:100%}
     <div class="step"><b>04</b><div>
       <h3>Write the emails</h3>
       <p>Then I built a <a href="#emails">four-email flow</a>, from welcome to routine, designed for phone and desktop.</p>
-      <video class="clip clip-wide" src="/case-studies/winona/img/v-emails.mp4" poster="/case-studies/winona/img/v-emails.jpg" width="1280" height="644" muted loop playsinline controls preload="metadata" aria-label="Screen recording: building the emails in Figma"></video>
+      <video class="clip clip-wide" src="/case-studies/winona/img/v-emails.mp4" poster="/case-studies/winona/img/v-emails.jpg" width="1280" height="644" muted loop playsinline controls preload="none" aria-label="Screen recording: building the emails in Figma"></video>
     </div></div>
   </div>
 </section>
@@ -549,7 +577,7 @@ const bar=document.querySelector('.progress');
 const prog=()=>{const h=document.documentElement.scrollHeight-innerHeight;bar.style.transform=`scaleX(${h>0?scrollY/h:0})`};
 addEventListener('scroll',prog,{passive:true});prog();
 if(!calm&&'IntersectionObserver'in window){
-  const els=$$('.row>.label,.lead,.swatches div,.problem div,.step>b,.step>div>*,.block>.label,.head,.intro,.ad,.tips div,.pick,.tabs button,.plan li,.about>*');
+  const els=$$('.row>.label,.lead,.swatches div,.problem div,.step>b,.step>div>*,.block>.label,.head,.intro,.ad,.tips div,.pick,.tabs button,.plan li,.about>*,.cut,.picks img');
   const io=new IntersectionObserver(list=>list.forEach(x=>{
     if(!x.isIntersecting)return;
     const el=x.target;el.classList.add('in');io.unobserve(el);
@@ -560,8 +588,34 @@ if(!calm&&'IntersectionObserver'in window){
   els.forEach(el=>{el.style.setProperty('--d',([...el.parentElement.children].indexOf(el)%6)*90+'ms');el.classList.add('rv');io.observe(el)});
   document.documentElement.classList.add('js');
 }
-// clips play only while on screen
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const io=new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()}),{threshold:.5});document.querySelectorAll('.clip').forEach(v=>io.observe(v))}
+// current section in the menu
+const links=$$('header nav a');
+const spy=()=>{let cur='';links.forEach(a=>{const t=document.querySelector(a.hash);if(t&&t.getBoundingClientRect().top<innerHeight*.45)cur=a.hash});
+  const ab=document.getElementById('about');if(ab&&ab.getBoundingClientRect().top<innerHeight*.45)cur='';
+  links.forEach(a=>a.hash===cur?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
+addEventListener('scroll',spy,{passive:true});spy();
+if(!calm&&'IntersectionObserver'in window){
+  // numbers in About me count up once
+  const nums=$$('.about li strong'),once=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;once.unobserve(e.target);
+    const el=e.target,full=el.textContent,m=full.match(/\d+(\.\d+)?/);if(!m)return;const end=+m[0],dec=m[1]?1:0,t0=performance.now();
+    const tick=t=>{const k=Math.min(1,(t-t0)/1100),v=end*(1-Math.pow(1-k,3));el.textContent=k<1?full.replace(m[0],v.toFixed(dec)):full;if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}),{threshold:1});
+  nums.forEach(n=>once.observe(n));
+  // a short nudge shows that the email preview scrolls
+  const hint=new IntersectionObserver(es=>es.forEach(e=>{const el=e.target;if(!e.isIntersecting||el.scrollTop>0)return;hint.disconnect();
+    let stop=false;['pointerdown','wheel','touchstart','keydown'].forEach(k=>el.addEventListener(k,()=>stop=true,{once:true,passive:true}));
+    setTimeout(()=>{if(!stop)el.scrollTo({top:90,behavior:'smooth'})},600);setTimeout(()=>{if(!stop)el.scrollTo({top:0,behavior:'smooth'})},1500)}),{threshold:.7});
+  $$('[data-drag="y"]').forEach(el=>hint.observe(el));
+}
+// clips load when close, play on screen, and stay paused if the viewer pauses them
+const clips=$$('.clip');
+if('IntersectionObserver'in window){
+  const near=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;near.unobserve(e.target);if(e.target.preload==='none'){e.target.preload='auto';if(e.target.paused&&e.target.dataset.vis!=='1')e.target.load()}}),{rootMargin:'600px 0px'});
+  const seen=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target,on=e.intersectionRatio>=.35;v.dataset.vis=on?'1':'0';
+    if(!on)v.pause();else if(!calm&&!v.dataset.held){v.muted=true;v.play().catch(()=>{})}}),{threshold:[0,.35]});
+  clips.forEach(v=>{v.muted=true;near.observe(v);seen.observe(v);
+    v.addEventListener('pause',()=>{if(v.dataset.vis==='1'&&!document.hidden)v.dataset.held='1'});
+    v.addEventListener('play',()=>delete v.dataset.held)});
+}
 </script>
 </body>
 </html>
