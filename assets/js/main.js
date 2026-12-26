@@ -3,13 +3,16 @@ const EMAIL='erick.dahlke@hotmail.com', CV='assets/docs/Erick-Dahlke-Resume.pdf'
 const FORM_ENDPOINT=''; /* set to the form service address to turn the form on */
 const CAL='https://calendar.app.google/baqktS463ukBgCdV8';
 const N=(slug,n)=>Array.from({length:n},(_,i)=>`assets/img/projects/${slug}/${String(i+1).padStart(2,'0')}.webp`);
-const B='Brand & Visual Identity', S='Social Media', A='Ads & Banners';
-const SHORT={[B]:'Brand',[S]:'Social',[A]:'Ads'};
+const B='Brand & Visual Identity', S='Social Media', A='Ads & E-commerce', E='Email Design';
+const SHORT={[B]:'Brand',[S]:'Social',[A]:'Ads',[E]:'Email'};
 const CATS={
  [B]:'Brand strategy, identity systems and brandbooks for companies that need one clear look across every touchpoint.',
  [S]:'Carousels, feeds and stories built as one system, so every post looks like the same brand.',
- [A]:'Ad creatives and banners for paid traffic, websites and checkout pages.'
+ [A]:'Ad creatives, Amazon listing images and banners for paid traffic, websites and checkout pages.',
+ [E]:'Email flows designed for phone and desktop, from the first visit to the next order.'
 };
+const I='assets/img/projects/';
+const mails=(path,names)=>names.map(([n,t],i)=>({n,t,d:`${I}${path}/${String(i+1).padStart(2,'0')}-d.webp`,m:`${I}${path}/${String(i+1).padStart(2,'0')}-m.webp`}));
 const PROJECTS=[
  {id:'hedra',title:'Hedra',type:[B],label:'Agribusiness',cover:'assets/img/projects/hedra/cover.webp',
   line:'A brand identity for an agronomy company built on one idea: less promise, more criteria.',
@@ -28,14 +31,54 @@ const PROJECTS=[
   impact:['Matryx now has one documented brand system: purpose, mission, values and personality, with a symbol, wordmark, palette and typography built to work together in print, on vehicles, on signage and online.','The project was featured on Behance, in the Branding and Stock galleries.'],
   seals:[{k:'Gr',c:'tan',t:'Branding',d:'08/19/2025'},{k:'St',c:'ink',t:'Stock',d:'01/29/2025'}],
   sets:[{name:'Brand identity',imgs:N('matryx/gallery',27),pair:[4]}]},
- {id:'gisele',title:'Gisele',type:[B],label:'Health',cover:'assets/img/projects/gisele/gallery/01.webp',
+ {id:'gisele',title:'Gisele',type:[B,A,E],label:'Health',cover:'assets/img/projects/gisele/cover.webp',
   line:'Positioning and brand identity that turned a physiotherapist\'s services into a personal brand.',
-  tags:['Positioning','Visual identity','Brandbook'],cols:1,
+  tags:['Positioning','Visual identity','Brandbook','Packaging'],cols:1,
   context:'Gisele is a physiotherapist building a personal brand around health and movement.',
   problem:['Gisele is a physiotherapist who wanted to turn her work into a personal brand around health and movement. Her business was seen as a list of services, with no clear point of view.','She needed to decide what the brand says before deciding how it looks.'],
-  did:['I started with a diagnosis and the positioning, then led the creative direction. From it I built the visual identity, with a wordmark and a warm terracotta palette with a bright accent, and a brandbook.','I then applied the brand to packaging, printed pieces, outdoor and bus shelter ads, apparel, accessories and a website, around one idea: you do not need a miracle, you need a decision.'],
-  impact:['Gisele now sees and presents her business as a brand, not only as a service.','She has a documented identity and a brandbook that cover her message, her positioning and her visual system, from packaging and printed pieces to outdoor and digital.'],
-  sets:[{name:'Identity system',imgs:N('gisele/gallery',19)}]},
+  did:['I started with a diagnosis and the positioning, then led the creative direction. From it I built the visual identity, with a wordmark and a warm terracotta palette with a bright accent, and a brandbook.','I applied the brand to stationery, packaging, clothing, a protein line, outdoor ads and a website. Then I took it to Meta Ads, stories, Amazon and email, always around one idea: you do not need a miracle, you need a decision.'],
+  impact:['Gisele now sees and presents her business as a brand, not only as a service.','She has a documented identity and a brandbook that cover her message, her positioning and her visual system.'],
+  covers:{[A]:'assets/img/projects/gisele/cover-ads.webp',[E]:'assets/img/projects/gisele/cover-email.webp'},
+  lines:{[A]:'Meta ads, stories and Amazon pages for a protein and activewear line, all in one visual system.',[E]:'Two purchase flows, eight emails, each one designed for phone and desktop.'},
+  tagsBy:{[A]:['Meta Ads','Stories','Amazon A+'],[E]:['Email flows','Phone and desktop','E-commerce']},
+  views:{
+   [A]:{flow:false,tags:['Meta Ads','Stories','Amazon listing','Amazon A+'],
+    context:'Gisele is a personal brand around health and movement. This part of the project covers its ads and its Amazon pages, for protein and activewear.',
+    problem:['A feed, a story and a product page ask for different things: stop the scroll, get a tap, answer a question. The brand has to look the same in all three.'],
+    did:['I art-directed the photos, then designed the ads, the stories and the Amazon images with the same type, colors and tone. The fitness look is everyday people, not perfect poses.'],
+    made:['10 Meta ads for the feed','10 stories','10 Amazon listing images','5 Amazon A+ modules','42 product and lifestyle photos'],
+    note:'Concept applications of the brand. The photos are AI-generated and art-directed by me.',
+    sets:[{group:'Meta Ads',chan:'feed',name:'Feed, 4:5',imgs:N('gisele/meta-ads',10),r:'4/5',gal:3,post:true},
+          {group:'Meta stories',chan:'story',name:'Stories, 9:16',imgs:N('gisele/stories',10),story:true},
+          {group:'Amazon listing',chan:'cart',name:'Protein and activewear, 1:1',imgs:[...N('gisele/listing-protein',7),...N('gisele/listing-activewear',3)],pdp:[
+             {n:7,on:2,t:'Gisele Protein Powder',k:'Flavor',o:['Vanilla','Dulce de leche','Peanut','Chocolate','Chocolate mint']},
+             {n:3,t:'Gisele Activewear Set',k:'Color',o:['Terracotta','Brown','Off-white','Ros\u00e9']}]},
+          {group:'Amazon A+ Premium',chan:'cart',name:'Five modules, one page',imgs:N('gisele/a-plus',5),aplus:true},
+          {group:'In use',name:'Feed, stories and product page',imgs:N('gisele/mockups-ads',3),r:'16/9',cols:1},
+          {group:'Photos',name:'Protein, 22 photos',imgs:[I+'gisele/photos-protein/line.webp'],r:'16/9',cols:1},
+          {group:'',name:'',imgs:N('gisele/photos-protein',21),r:'4/5',gal:4},
+          {group:'',name:'Activewear, 20 photos',imgs:N('gisele/photos-activewear',20),r:'4/5',gal:4}]},
+   [E]:{flow:false,tags:['Email flows','Phone and desktop','E-commerce'],
+    context:'Gisele is a personal brand around health and movement. This part of the project covers its emails, for protein and activewear.',
+    problem:['Most people leave without buying, and most stores go quiet after the sale. The emails had to help in both moments and still feel calm.'],
+    did:['I planned two purchase flows, with a trigger and a wait time for each email. Then I designed every email twice: a 600 px version for desktop and a 375 px version for phone.'],
+    made:['2 purchase flows','8 emails','16 layouts, phone and desktop'],
+    note:'Concept applications of the brand. The photos are AI-generated. Prices, codes and orders in the emails are sample text.',
+    sets:[{group:'In use',name:'Laptop and phone',imgs:N('gisele/mockups-email',2),r:'16/9',cols:2},
+          {group:'Activewear flow',name:'4 emails, from the first look to the next piece',imgs:[],mail:mails('gisele/emails-activewear',[['Black Friday, a little early','Saw a set. 2 hours later'],['Still hanging around?','Left the cart. 1 hour later'],['All yours, Anna','Placed an order. Right away'],['Two weeks in. Feels good, right?','Got the order. 14 days later']])},
+          {group:'Protein flow',name:'4 emails, from picking a flavor to restocking',imgs:[],mail:mails('gisele/emails-protein',[['Which flavor is so you?','Saw a flavor. 2 hours later'],['Your cart is getting hungry','Left the cart. 1 hour later'],['Packed and on its way','Order shipped. Right away'],['Down to the last scoops?','Got the order. 25 days later']])},
+          {group:'Photos',name:'Photos made for the emails',imgs:[I+'gisele/photos-activewear/15.webp',I+'gisele/photos-protein/20.webp',I+'gisele/photos-activewear/04.webp',I+'gisele/photos-activewear/13.webp',I+'gisele/photos-protein/14.webp',I+'gisele/photos-activewear/09.webp',I+'gisele/photos-protein/11.webp',I+'gisele/photos-activewear/11.webp',I+'gisele/photos-protein/10.webp'],r:'4/5',gal:4}]}
+  },
+  flow:true,note:'The Meta Ads, stories, Amazon and email pieces are concept applications of the brand. Some photos are AI-generated.',
+  sets:[{group:'Identity',name:'Wordmark and colors',imgs:N('gisele/identity',2),r:'16/9'},
+        {group:'Stationery and packaging',name:'Card, books and boxes',imgs:N('gisele/stationery-packaging',4),r:'16/9'},
+        {group:'Clothing and accessories',name:'Activewear, bag, bottle and mat',imgs:N('gisele/apparel',9),r:'16/9'},
+        {group:'Protein line',name:'Five flavors',imgs:N('gisele/protein',2),r:'16/9'},
+        {group:'Outdoor',name:'Billboards, bus shelters and posters',imgs:N('gisele/outdoor',5),r:'16/9'},
+        {group:'Website and social',name:'Website, Meta Ads and stories',imgs:N('gisele/digital',5),r:'16/9'},
+        {group:'Amazon',name:'A+ content',imgs:N('gisele/amazon',1),r:'16/9'},{name:'A+ page',imgs:['assets/img/projects/gisele/amazon/02.webp'],r:'1920/3684'},{name:'Listing images',imgs:['assets/img/projects/gisele/amazon/03.webp','assets/img/projects/gisele/amazon/04.webp'],r:'16/9'},
+        {group:'Emails',name:'In use',imgs:N('gisele/email',2),r:'16/9'},{name:'Four emails, full view',imgs:['assets/img/projects/gisele/email/03.webp'],r:'1920/3615'},
+        {group:'Event',name:'Stage',imgs:N('gisele/event',1),r:'16/9'}]},
  {id:'vora',title:'Vora',type:[B],label:'Agribusiness',cover:'assets/img/projects/vora/cover.webp',fcover:'assets/img/projects/vora/cover-tall.webp',
   line:'Brand identity and 35 product labels for a biological inputs company that grew from about US$ 8.7M to US$ 13M in the rebrand year.',
   tags:['Visual identity','Brand report','Labels','Stationery'],cols:1,
@@ -95,17 +138,18 @@ const STRIPF=[["vora","assets/img/home-strip/vora-1.webp",1.779],["daniella-frei
 const $=s=>document.querySelector(s);
 const view=$('#view');
 let cat=B;
-const WK={'work-brand':B,'work-social':S,'work-ads':A};
+const WK={'work-brand':B,'work-social':S,'work-ads':A,'work-email':E};
+const slug=c=>(Object.keys(WK).find(k=>WK[k]===c)||'').slice(5);
 const ANCHORS=['featured','work','about','contact',...Object.keys(WK)];
 
 const PCOL={hedra:'#F5A623',matryx:'#2D6BF0',gisele:'#8A4A32',vora:'#3F8A3A',"claudia-moreira":'#A97BFF',"toda-joana":'#7A1F45',"felipe-cintra":'#9A7B55',"daniella-freitas":'#C0703F',peregrinobrand:'#E8683A'};
 function cards(){
   return PROJECTS.filter(p=>p.type.includes(cat)).map(p=>{
     const cv=(p.covers&&p.covers[cat])||p.cover, ln=(p.lines&&p.lines[cat])||p.line, fit=(p.fits&&p.fits[cat])||p.fit;
-    return `<a class="card" href="#p-${p.id}">
+    return `<a class="card" href="#p-${p.id}${p.views?`--${slug(cat)}`:''}">
     <div class="cover"><img ${fit?'style="object-fit:contain"':''} src="${cv}" alt="${p.title}" loading="lazy"></div>
     <div class="row"><h3>${p.title}</h3><span class="label">${p.label}</span></div>
-    <p>${ln}</p><div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div></a>`}).join('');
+    <p>${ln}</p><div class="tags">${((p.tagsBy&&p.tagsBy[cat])||p.tags).map(t=>`<span>${t}</span>`).join('')}</div></a>`}).join('');
 }
 function setCat(c){
   cat=c;
@@ -113,7 +157,7 @@ function setCat(c){
   if(wk&&location.hash.startsWith('#work')&&location.hash!=='#'+wk)history.replaceState(null,'','#'+wk);
   markNav();
   view.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===cat));
-  $('#grid').innerHTML=cards();$('#grid').scrollLeft=0;$('#grid').setAttribute('style',gv(PROJECTS.filter(p=>p.type.includes(cat)).length)); $('#catintro').textContent=CATS[cat];if(window.__nav)window.__nav();
+  $('#grid').innerHTML=cards();$('#grid').scrollLeft=0;$('#grid').setAttribute('style',gv(Math.max(2,PROJECTS.filter(p=>p.type.includes(cat)).length))); $('#catintro').textContent=CATS[cat];if(window.__nav)window.__nav();
 }
 const LOGOS=[['vora','Vora',28],['matryx','Matryx',42],['hedra','Hedra',32],['gisele','Gisele',33],['kzn','KZN',36],['tunni','Tunni',41],['divergente','Divergente',32]];
 function home(){
@@ -150,7 +194,7 @@ function home(){
     </div>
   </section>
   <section id="work">
-    <div class="sechead rule"><div class="shl"><h2>All work</h2><div class="filters" role="group" aria-label="Type of work">${Object.keys(CATS).map(f=>`<button type="button" aria-pressed="${f===cat}" data-f="${f}"><span class="l">${f}</span><span class="sh">${SHORT[f]}</span><span class="n">${PROJECTS.filter(p=>p.type.includes(f)).length}</span></button>`).join('')}</div></div><span class="small">Browse by discipline: brand identity, social media, and ads and banners. Every project opens with the client's problem, what I did and the result, followed by the full gallery. Some clients appear in more than one discipline, because I worked on more than one part of their brand.</span></div>
+    <div class="sechead rule"><div class="shl"><h2>All work</h2><div class="filters" role="group" aria-label="Type of work">${Object.keys(CATS).map(f=>`<button type="button" aria-pressed="${f===cat}" data-f="${f}"><span class="l">${f}</span><span class="sh">${SHORT[f]}</span><span class="n">${PROJECTS.filter(p=>p.type.includes(f)).length}</span></button>`).join('')}</div></div><span class="small">Browse by discipline: brand identity, social media, ads and e-commerce, and email design. Every project opens with the client's problem, what I did and the result, followed by the full gallery. Some clients appear in more than one discipline, because I worked on more than one part of their brand.</span></div>
     <p class="catintro" id="catintro">${CATS[cat]}</p>
     <div class="grid" id="grid" style="${gv(PROJECTS.filter(p=>p.type.includes(cat)).length)}">${cards()}</div>
     <div class="arrows gridnav"><button class="arrow" id="gp2" type="button" aria-label="Previous projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button class="arrow" id="gn2" type="button" aria-label="Next projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
@@ -238,31 +282,71 @@ function home(){
 const gv=c=>{const d=c>2?[2.25,2]:[c,c-1],t=d;return `--n:${d[0]};--k:${d[1]};--n2:${t[0]};--k2:${t[1]}`};
 let rzAC=new AbortController();
 const rm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
-function project(id){
+/* simple shells that show where each piece lives: a feed post, a story on a phone, a product page */
+const ic=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const CART='<path d="M3 4h2.2l2.3 11h10.2l2-8H6.2"/><circle cx="9" cy="19.2" r="1.3"/><circle cx="16.5" cy="19.2" r="1.3"/>';
+const CH={feed:ic('<rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M4 8h16M4 16.5h16"/>'),story:ic('<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M9.5 5.5h2M12.800 5.5h2"/>'),cart:ic(CART)};
+const postUI=b=>`<div class="post"><div class="ph"><i>G</i><span><strong>gisele</strong><em>Sponsored</em></span><b aria-hidden="true">···</b></div>${b}<div class="pc"><span>Shop now</span><span aria-hidden="true">&rsaquo;</span></div><div class="pi" aria-hidden="true">${ic('<path d="M12 20s-7.500-4.600-7.500-10A4.200 4.200 0 0 1 12 7.500 4.200 4.200 0 0 1 19.500 10c0 5.400-7.500 10-7.500 10z"/>')}${ic('<path d="M20 11.500a8 8 0 0 1-11.800 7L4 20l1.500-4.200A8 8 0 1 1 20 11.500z"/>')}${ic('<path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/>')}</div></div>`;
+const storyUI=im=>`<div class="story"><div class="sphone"><div class="stop"><div class="sbars" aria-hidden="true">${im.map(()=>'<i><b></b></i>').join('')}</div><div class="sh2"><i>G</i><strong>gisele</strong><em>Sponsored</em><button type="button" class="spp" aria-label="Pause stories"></button></div></div><div class="simg"><img src="${im[0]}" alt="Story 1 of ${im.length}"><button type="button" class="sz sp" aria-label="Previous story"></button><button type="button" class="sz sn" aria-label="Next story"></button></div></div><div class="sside"><p class="small">Tap the phone to move, or pick a story.</p><div class="sth">${im.map((x,k)=>`<button type="button" aria-label="Story ${k+1}" aria-pressed="${!k}"><img src="${x}" alt="" loading="lazy"></button>`).join('')}</div></div></div>`;
+function storyRun(el){
+  const T=4500,im=el.querySelector('.simg img'),bars=[...el.querySelectorAll('.sbars b')],th=[...el.querySelectorAll('.sth button')],pp=el.querySelector('.spp');
+  let k=0,play=!rm(),seen=false,t0=0,done=0,raf=0;
+  const icon=()=>{pp.innerHTML=play?ic('<path d="M9 5v14M15 5v14"/>'):ic('<path d="M8 5l11 7-11 7z"/>');pp.setAttribute('aria-label',play?'Pause stories':'Play stories')};
+  const draw=f=>bars.forEach((b,i)=>b.style.transform=`scaleX(${i<k?1:i===k?f:0})`);
+  const go=n=>{k=(n+th.length)%th.length;im.src=th[k].querySelector('img').src;im.alt=`Story ${k+1} of ${th.length}`;th.forEach((x,i)=>x.setAttribute('aria-pressed',i===k));done=0;t0=performance.now();draw(play?0:1)};
+  const tick=t=>{raf=0;if(!el.isConnected||!play||!seen)return;const f=(done+t-t0)/T;if(f>=1)go(k+1);else draw(f);raf=requestAnimationFrame(tick)};
+  const run=()=>{if(play&&seen&&!raf){t0=performance.now();raf=requestAnimationFrame(tick)}};
+  const hold=()=>{if(raf){cancelAnimationFrame(raf);raf=0;done+=performance.now()-t0}};
+  el.querySelector('.sn').onclick=()=>go(k+1);el.querySelector('.sp').onclick=()=>go(k-1);
+  th.forEach((x,i)=>x.onclick=()=>go(i));
+  pp.onclick=()=>{if(play)hold();play=!play;icon();run()};
+  icon();draw(play?0:1);
+  if(window.IntersectionObserver)new IntersectionObserver(e=>{seen=e[0].isIntersecting;seen?run():hold()},{threshold:.35}).observe(el.querySelector('.sphone'));else{seen=true;run()}
+}
+const shopBar=`<div class="sbar" aria-hidden="true"><i></i><span>${ic('<circle cx="11" cy="11" r="6"/><path d="m20 20-4.500-4.500"/>')}</span>${ic(CART)}</div>`;
+function pdpUI(s,st){let o=0;return s.pdp.map(q=>{const im=s.imgs.slice(o,o+q.n),b=st+o;o+=q.n;
+  return `<div class="shop"><div class="shopin">${shopBar}<div class="pdp"><div class="pt">${im.map((x,k)=>`<button type="button" data-n="${b+k}" aria-label="Show image ${k+1}" aria-pressed="${!k}"><img src="${x}" alt="${q.t}, listing image ${k+1}"></button>`).join('')}</div><button type="button" class="pm" data-i="${b}" aria-label="Open image"><img src="${im[0]}" alt="${q.t}, listing image 1"></button><div class="pd"><strong>${q.t}</strong><span class="small">${q.k}</span><ul>${q.o.map((x,k)=>`<li${k===(q.on||0)?' class="on"':''}>${x}</li>`).join('')}</ul><span class="buy" aria-hidden="true">Add to cart</span></div></div></div></div>`}).join('')}
+const aplusUI=(im,st)=>`<div class="shop"><div class="shopin">${shopBar}<div class="apl"><strong>Product description</strong><div tabindex="0" role="region" aria-label="Amazon A+ page, scrollable">${im.map((x,k)=>`<button type="button" data-i="${st+k}" aria-label="Open module ${k+1}"><img src="${x}" alt="A+ module ${k+1}" loading="lazy" style="aspect-ratio:1464/600"></button>`).join('')}</div></div></div></div>`;
+function project(ref){
+  const [id,from]=ref.split('--'), focus=WK['work-'+from];
   const i=PROJECTS.findIndex(p=>p.id===id); if(i<0) return home();
-  const p=PROJECTS[i], nx=PROJECTS[(i+1)%PROJECTS.length];
-  const all=p.sets.flatMap(s=>s.imgs); let off=0;
-  const btn=(src,k,st,eager)=>`<button type="button" data-i="${st+k}" aria-label="Open image ${st+k+1}"><img src="${src}" alt="${p.title}, image ${st+k+1}" ${eager?'':'loading="lazy"'}></button>`;
-  const sets=p.sets.map(s=>{
-    const st=off;off+=s.imgs.length;const c=s.cols||p.cols;
-    const head=s.group?`<h2 class="grp">${s.group}</h2>`:'';
-    const body=(s.gal&&s.imgs.length>s.gal)
-      ?`<div class="gal" style="--v:${s.gal}"><div class="gwrap"><div class="gtrack">${s.imgs.map((src,k)=>btn(src,k,st,true)).join('')}</div><button class="arrow ov gp" type="button" aria-label="Previous images"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button class="arrow ov gn" type="button" aria-label="Next images"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div><div class="gbar"><div class="gprog"><i></i></div><span class="small gcount"></span></div></div>`
+  let p=PROJECTS[i];if(p.views&&p.views[focus])p={...p,...p.views[focus]};
+  const nx=PROJECTS[(i+1)%PROJECTS.length];
+  /* groups, with the one for the clicked discipline first */
+  const groups=[];p.sets.forEach(s=>{if(s.group||!groups.length)groups.push([]);groups[groups.length-1].push(s)});
+  const hit=g=>p.concept&&focus&&g[0].for===focus;
+  const list=[...groups.filter(hit),...groups.filter(g=>!hit(g))].flat();
+  const all=list.flatMap(s=>s.imgs); let off=0;
+  let ar='';/* reserves the image space before it loads */
+  const btn=(src,k,st,eager)=>`<button type="button" data-i="${st+k}" aria-label="Open image ${st+k+1}"><img src="${src}" alt="${p.title}, image ${st+k+1}" ${eager?'':'loading="lazy"'}${ar}></button>`;
+  const gid=g=>'g-'+g.toLowerCase().replace(/[^a-z]+/g,'-');
+  const sets=list.map(s=>{
+    const st=off;off+=s.imgs.length;ar=s.r?` style="aspect-ratio:${s.r}"`:'';const c=s.cols||p.cols;
+    const head=s.group?`<h2 class="grp${p.flow?' slim':''}" id="${gid(s.group)}">${s.chan?`<i class="chan ${s.chan==='cart'?'az':'mt'}" aria-hidden="true">${CH[s.chan]}</i>`:''}${s.group}</h2>`:'';
+    const body=s.story?storyUI(s.imgs):s.pdp?pdpUI(s,st):s.aplus?aplusUI(s.imgs,st):s.mail?`<div class="mails" data-v="m"><div class="mtop"><div class="mtog" role="group" aria-label="Email version"><button type="button" data-v="m" aria-pressed="true">Phone</button><button type="button" data-v="d" aria-pressed="false">Desktop</button></div><span class="small">Scroll inside each email. ${s.note||''}</span></div><div class="mrow" style="--c:${s.mail.length}">${s.mail.map(m=>`<figure><div class="mdev" tabindex="0" role="region" aria-label="${m.n}, scrollable email"><img class="vm" src="${m.m}" alt="${m.n}, phone version" loading="lazy"><img class="vd" src="${m.d}" alt="${m.n}, desktop version" loading="lazy"></div><figcaption><strong>${m.n}</strong><span>${m.t}</span></figcaption></figure>`).join('')}</div></div>`
+      :(s.gal&&s.imgs.length>s.gal)
+      ?`<div class="gal" style="--v:${s.gal}"><div class="gwrap"><div class="gtrack">${s.imgs.map((src,k)=>s.post?postUI(btn(src,k,st,true)):btn(src,k,st,true)).join('')}</div><button class="arrow ov gp" type="button" aria-label="Previous images"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button class="arrow ov gn" type="button" aria-label="Next images"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div><div class="gbar"><div class="gprog"><i></i></div><span class="small gcount"></span></div></div>`
       :s.row?`<div class="rowset">${s.imgs.map((src,k)=>btn(src,k,st)).join('')}</div>`:`<div class="shots ${(s.narrow||p.narrow)?'narrow':''}" style="--cols:${c}">${s.imgs.map((src,k)=>(s.pair||[]).includes(k-1)?'':(s.pair||[]).includes(k)?`<div class="pairbox">${btn(src,k,st)}${btn(s.imgs[k+1],k+1,st)}</div>`:btn(src,k,st)).join('')}</div>`;
-    return `${head}<div class="set">${p.type.length===1&&p.type[0]===B?'':`<span class="label">${s.name}</span>`}${body}</div>`;
+    return `${head}<div class="set">${(p.type.length===1&&p.type[0]===B)||p.flow||!s.name?'':`<span class="label">${s.name}</span>`}${body}</div>`;
   }).join('');
-  view.innerHTML=`<a class="back" href="#work">&larr; All work</a>
-  <section class="phead"><h1>${p.title}</h1><div class="meta"><span class="label">${p.label} · ${p.type.join(' · ')}</span><p style="margin:0">${p.context}</p><div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div></div></section>
-  <section class="case"><section><h3>Problem</h3>${p.problem.map(t=>`<p>${t}</p>`).join('')}</section><section><h3>What I did</h3>${p.did.map(t=>`<p>${t}</p>`).join('')}</section><section><h3>Impact</h3>${p.impact.map(t=>`<p>${t}</p>`).join('')}</section></section>
+  view.innerHTML=`<a class="back" href="#${focus?'work-'+from:'work'}">&larr; All work</a>
+  <section class="phead"><h1>${p.title}</h1><div class="meta"><span class="label">${p.label} · ${(focus&&p.type.includes(focus)?[focus,...p.type.filter(t=>t!==focus)]:p.type).join(' · ')}</span><p style="margin:0">${p.context}</p><div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div></div></section>
+  <section class="case"><section><h3>Problem</h3>${p.problem.map(t=>`<p>${t}</p>`).join('')}</section><section><h3>What I did</h3>${p.did.map(t=>`<p>${t}</p>`).join('')}</section>${p.made?`<section><h3>What I made</h3><ul>${p.made.map(t=>`<li>${t}</li>`).join('')}</ul></section>`:`<section><h3>Impact</h3>${p.impact.map(t=>`<p>${t}</p>`).join('')}</section>`}</section>
+  ${p.concept||p.note?`<div class="cnote"><p class="small">${p.concept||p.note}</p><div class="jump" role="group" aria-label="Jump to">${list.filter(s=>s.group).map(s=>`<button class="pill" type="button" data-j="${gid(s.group)}">${s.group}</button>`).join('')}</div></div>`:''}
   ${p.seals?`<section class="seals" aria-label="Behance features"><div class="sl">${p.seals.map(s=>`<div class="flag"><i class="fl ${s.c}"><b>${s.k}</b></i><div><span class="label">Featured in</span><strong>${s.t}</strong><em>${s.d}</em></div></div>`).join('')}</div><p class="small">Featured on Behance</p></section>`:''}
   ${sets}
+  ${p.views?`<div class="also"><span class="label">More from this project</span><div>${p.type.filter(t=>t!==(focus||B)).map(t=>`<a class="pill" href="#p-${p.id}--${slug(t)}">${t}</a>`).join('')}</div></div>`:''}
   <div class="next"><span class="label">Next project</span><a href="#p-${nx.id}">${nx.title} &rarr;</a></div>`;
+  view.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.j).scrollIntoView({behavior:rm()?'auto':'smooth'}));
+  view.querySelectorAll('.mails').forEach(m=>m.querySelectorAll('.mtog button').forEach(b=>b.onclick=()=>{m.dataset.v=b.dataset.v;m.querySelectorAll('.mtog button').forEach(x=>x.setAttribute('aria-pressed',x===b));m.querySelectorAll('.mdev').forEach(d=>d.scrollTop=0)}));
   view.querySelectorAll('button[data-i]').forEach(b=>b.onclick=()=>openLB(all,+b.dataset.i,p.title));
   view.querySelectorAll('.rowset img').forEach(im=>{const f=()=>{const r=im.naturalHeight/im.naturalWidth;im.classList.add(r>1.4?'tall':r>1?'mid':'wide');im.style.maxHeight=im.naturalHeight+'px';};im.complete&&im.naturalWidth?f():im.addEventListener('load',f);});
+  view.querySelectorAll('.story').forEach(storyRun);
+  view.querySelectorAll('.pdp').forEach(d=>{const m=d.querySelector('.pm'),im=m.querySelector('img');d.querySelectorAll('.pt button').forEach(b=>b.onclick=()=>{im.src=b.querySelector('img').src;im.alt=b.querySelector('img').alt;m.dataset.i=b.dataset.n;d.querySelectorAll('.pt button').forEach(x=>x.setAttribute('aria-pressed',x===b))})});
   view.querySelectorAll('.gal').forEach(g=>{
     const t=g.querySelector('.gtrack'),pv=g.querySelector('.gp'),nv=g.querySelector('.gn'),ct=g.querySelector('.gcount');
     const n=t.children.length, gap=14;
-    const upd=()=>{const w=t.children[0].getBoundingClientRect().width+gap;const vis=Math.max(1,Math.round(t.clientWidth/w));const first=Math.round(t.scrollLeft/w)+1;ct.textContent=`${first}–${Math.min(n,first+vis-1)} of ${n}`;pv.disabled=t.scrollLeft<4;nv.disabled=t.scrollLeft+t.clientWidth>=t.scrollWidth-4;const th=g.querySelector('.gprog i');th.style.width=(t.clientWidth/t.scrollWidth*100)+'%';th.style.left=(t.scrollLeft/t.scrollWidth*100)+'%';};
+    const upd=()=>{const w=t.children[0].getBoundingClientRect().width+gap;const vis=Math.max(1,Math.round(t.clientWidth/w));const first=Math.round(t.scrollLeft/w)+1;ct.textContent=vis>1?`${first}–${Math.min(n,first+vis-1)} of ${n}`:`${first} of ${n}`;pv.disabled=t.scrollLeft<4;nv.disabled=t.scrollLeft+t.clientWidth>=t.scrollWidth-4;const th=g.querySelector('.gprog i');th.style.width=(t.clientWidth/t.scrollWidth*100)+'%';th.style.left=(t.scrollLeft/t.scrollWidth*100)+'%';};
     const go=d=>t.scrollBy({left:d*(t.clientWidth+gap),behavior:rm()?'auto':'smooth'});
     pv.onclick=()=>go(-1);nv.onclick=()=>go(1);t.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd,{signal:rzAC.signal});if(window.ResizeObserver)new ResizeObserver(upd).observe(t);requestAnimationFrame(upd);setTimeout(upd,250);upd();
   });
