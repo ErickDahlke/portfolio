@@ -34,18 +34,18 @@ const PROJECTS=[
  {id:'gisele',title:'Gisele',type:[B,A,E],label:'Health',cover:'assets/img/projects/gisele/cover.webp',
   line:'Positioning and brand identity that turned a physiotherapist\'s services into a personal brand.',
   tags:['Positioning','Visual identity','Brandbook','Packaging'],cols:1,
-  context:'Gisele is a physiotherapist building a personal brand around health and movement.',
-  problem:['Gisele is a physiotherapist who wanted to turn her work into a personal brand around health and movement. Her business was seen as a list of services, with no clear point of view.','She needed to decide what the brand says before deciding how it looks.'],
-  did:['I started with a diagnosis and the positioning, then led the creative direction. From it I built the visual identity, with a wordmark and a warm terracotta palette with a bright accent, and a brandbook.','I applied the brand to stationery, packaging, clothing, a protein line, outdoor ads and a website. Then I took it to Meta Ads, stories, Amazon and email, always around one idea: you do not need a miracle, you need a decision.'],
-  impact:['Gisele now sees and presents her business as a brand, not only as a service.','She has a documented identity and a brandbook that cover her message, her positioning and her visual system.'],
+  context:'Gisele is a physiotherapist building a personal brand around health and movement.',
+  problem:['Gisele is a physiotherapist who wanted to turn her work into a personal brand around health and movement. Her business was seen as a list of services, with no clear point of view.','She needed to decide what the brand says before deciding how it looks.'],
+  did:['I started with a diagnosis and the positioning, then led the creative direction. From it I built the visual identity, with a wordmark and a warm terracotta palette with a bright accent, and a brandbook.','I applied the brand to stationery, packaging, clothing, a protein line, outdoor ads and a website. Then I took it to Meta Ads, stories, Amazon and email, always around one idea: you do not need a miracle, you need a decision.'],
+  impact:['Gisele now sees and presents her business as a brand, not only as a service.','She has a documented identity and a brandbook that cover her message, her positioning and her visual system.'],
   covers:{[A]:'assets/img/projects/gisele/cover-ads.webp',[E]:'assets/img/projects/gisele/cover-email.webp'},
   lines:{[A]:'Meta ads, stories and Amazon pages for a protein and activewear line, all in one visual system.',[E]:'Two purchase flows, eight emails, each one designed for phone and desktop.'},
   tagsBy:{[A]:['Meta Ads','Stories','Amazon A+'],[E]:['Email flows','Phone and desktop','E-commerce']},
   views:{
    [A]:{flow:false,tags:['Meta Ads','Stories','Amazon listing','Amazon A+'],
-    context:'Gisele is a personal brand around health and movement. This part of the project covers its ads and its Amazon pages, for protein and activewear.',
-    problem:['A feed, a story and a product page ask for different things: stop the scroll, get a tap, answer a question. The brand has to look the same in all three.'],
-    did:['I art-directed the photos, then designed the ads, the stories and the Amazon images with the same type, colors and tone. The fitness look is everyday people, not perfect poses.'],
+    context:'Gisele is a personal brand around health and movement. This part of the project covers its ads and its Amazon pages, for protein and activewear.',
+    problem:['A feed, a story and a product page ask for different things: stop the scroll, get a tap, answer a question. The brand has to look the same in all three.'],
+    did:['I art-directed the photos, then designed the ads, the stories and the Amazon images with the same type, colors and tone. The fitness look uses everyday people, not perfect poses.'],
     made:['10 Meta ads for the feed','10 stories','10 Amazon listing images','5 Amazon A+ modules','42 product and lifestyle photos'],
     note:'Concept applications of the brand. The photos are AI-generated and art-directed by me.',
     sets:[{group:'Meta Ads',chan:'feed',name:'Feed, 4:5',imgs:N('gisele/meta-ads',10),r:'4/5',gal:3,post:true},
@@ -59,17 +59,17 @@ const PROJECTS=[
           {group:'',name:'',imgs:N('gisele/photos-protein',21),r:'4/5',gal:4},
           {group:'',name:'Activewear, 20 photos',imgs:N('gisele/photos-activewear',20),r:'4/5',gal:4}]},
    [E]:{flow:false,tags:['Email flows','Phone and desktop','E-commerce'],
-    context:'Gisele is a personal brand around health and movement. This part of the project covers its emails, for protein and activewear.',
+    context:'Gisele is a personal brand around health and movement. This part of the project covers its emails, for protein and activewear.',
     problem:['Most people leave without buying, and most stores go quiet after the sale. The emails had to help in both moments and still feel calm.'],
     did:['I planned two purchase flows, with a trigger and a wait time for each email. Then I designed every email twice: a 600 px version for desktop and a 375 px version for phone.'],
     made:['2 purchase flows','8 emails','16 layouts, phone and desktop'],
-    note:'Concept applications of the brand. The photos are AI-generated. Prices, codes and orders in the emails are sample text.',
+    note:'Concept applications of the brand. The photos are AI-generated. Prices, codes, orders and the address in the emails are sample text.',
     sets:[{group:'In use',name:'Laptop and phone',imgs:N('gisele/mockups-email',2),r:'16/9',cols:2},
-          {group:'Activewear flow',name:'4 emails, from the first look to the next piece',imgs:[],mail:mails('gisele/emails-activewear',[['Black Friday, a little early','Saw a set. 2 hours later'],['Still hanging around?','Left the cart. 1 hour later'],['All yours, Anna','Placed an order. Right away'],['Two weeks in. Feels good, right?','Got the order. 14 days later']])},
-          {group:'Protein flow',name:'4 emails, from picking a flavor to restocking',imgs:[],mail:mails('gisele/emails-protein',[['Which flavor is so you?','Saw a flavor. 2 hours later'],['Your cart is getting hungry','Left the cart. 1 hour later'],['Packed and on its way','Order shipped. Right away'],['Down to the last scoops?','Got the order. 25 days later']])},
+          {group:'Activewear flow',name:'4 emails, from the first look to the next piece',imgs:[],mail:mails('gisele/emails-activewear',[['Black Friday, a little early','Saw a set. 2 hours later'],['Still hanging around?','Left the cart. 1 hour later'],['All yours, Anna','Placed an order. Right away'],['Two weeks in. Feels good, right?','Got the order. 14 days later']])},
+          {group:'Protein flow',name:'4 emails, from picking a flavor to restocking',imgs:[],mail:mails('gisele/emails-protein',[['Which flavor is so you?','Saw a flavor. 2 hours later'],['Your cart is getting hungry','Left the cart. 1 hour later'],['Packed and on its way','Order shipped. Right away'],['Down to the last scoops?','Got the order. 25 days later']])},
           {group:'Photos',name:'Photos made for the emails',imgs:[I+'gisele/photos-activewear/15.webp',I+'gisele/photos-protein/20.webp',I+'gisele/photos-activewear/04.webp',I+'gisele/photos-activewear/13.webp',I+'gisele/photos-protein/14.webp',I+'gisele/photos-activewear/09.webp',I+'gisele/photos-protein/11.webp',I+'gisele/photos-activewear/11.webp',I+'gisele/photos-protein/10.webp'],r:'4/5',gal:4}]}
   },
-  flow:true,note:'The Meta Ads, stories, Amazon and email pieces are concept applications of the brand. Some photos are AI-generated.',
+  flow:true,note:'The Meta Ads, stories, Amazon and email pieces are concept applications of the brand. Some photos are AI-generated.',
   sets:[{group:'Identity',name:'Wordmark and colors',imgs:N('gisele/identity',2),r:'16/9'},
         {group:'Stationery and packaging',name:'Card, books and boxes',imgs:N('gisele/stationery-packaging',4),r:'16/9'},
         {group:'Clothing and accessories',name:'Activewear, bag, bottle and mat',imgs:N('gisele/apparel',9),r:'16/9'},
@@ -330,7 +330,7 @@ function project(ref){
     return `${head}<div class="set">${(p.type.length===1&&p.type[0]===B)||p.flow||!s.name?'':`<span class="label">${s.name}</span>`}${body}</div>`;
   }).join('');
   view.innerHTML=`<a class="back" href="#${focus?'work-'+from:'work'}">&larr; All work</a>
-  <section class="phead"><h1>${p.title}</h1><div class="meta"><span class="label">${p.label} · ${(focus&&p.type.includes(focus)?[focus,...p.type.filter(t=>t!==focus)]:p.type).join(' · ')}</span><p style="margin:0">${p.context}</p><div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div></div></section>
+  <section class="phead"><h1>${p.title}</h1><div class="meta"><span class="label">${p.label} · ${(focus&&p.type.includes(focus)?[focus,...p.type.filter(t=>t!==focus)]:p.type).map(t=>t.includes('-')?`<span style="white-space:nowrap">${t}</span>`:t).join(' · ')}</span><p style="margin:0">${p.context}</p><div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div></div></section>
   <section class="case"><section><h3>Problem</h3>${p.problem.map(t=>`<p>${t}</p>`).join('')}</section><section><h3>What I did</h3>${p.did.map(t=>`<p>${t}</p>`).join('')}</section>${p.made?`<section><h3>What I made</h3><ul>${p.made.map(t=>`<li>${t}</li>`).join('')}</ul></section>`:`<section><h3>Impact</h3>${p.impact.map(t=>`<p>${t}</p>`).join('')}</section>`}</section>
   ${p.concept||p.note?`<div class="cnote"><p class="small">${p.concept||p.note}</p><div class="jump" role="group" aria-label="Jump to">${list.filter(s=>s.group).map(s=>`<button class="pill" type="button" data-j="${gid(s.group)}">${s.group}</button>`).join('')}</div></div>`:''}
   ${p.seals?`<section class="seals" aria-label="Behance features"><div class="sl">${p.seals.map(s=>`<div class="flag"><i class="fl ${s.c}"><b>${s.k}</b></i><div><span class="label">Featured in</span><strong>${s.t}</strong><em>${s.d}</em></div></div>`).join('')}</div><p class="small">Featured on Behance</p></section>`:''}

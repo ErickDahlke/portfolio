@@ -427,7 +427,7 @@ img{max-width:100%}
 .sbar i{display:grid;gap:3px;width:18px;height:12px;border-block:2px solid #fff}
 .sbar span{flex:1;display:flex;justify-content:flex-end;background:#fff;color:#1E2A38;border-radius:6px;padding:5px 10px}
 .sbar svg{width:20px;height:20px}.sbar span svg{width:16px;height:16px}
-.pdp{display:grid;grid-template-columns:68px minmax(0,600px) minmax(0,1fr);gap:20px clamp(16px,2.6vw,36px);padding:clamp(16px,2.4vw,32px);align-items:start}
+.pdp{display:grid;grid-template-columns:68px minmax(0,600px) minmax(200px,1fr);gap:20px clamp(16px,2.6vw,36px);padding:clamp(16px,2.4vw,32px);align-items:start}
 .pt{display:grid;gap:10px}
 .pt button{padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff;cursor:pointer;aspect-ratio:1}
 .pt button[aria-pressed="true"]{border-color:var(--fg);box-shadow:0 0 0 1px var(--fg)}
