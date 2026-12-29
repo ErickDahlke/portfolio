@@ -389,7 +389,8 @@ img{max-width:100%}
 .set+.grp.slim{padding-top:2px}
 .grp.slim~.next{margin-top:44px}
 /* channel icon next to a group title */
-.grp .chan{display:inline-grid;place-items:center;width:1.25em;height:1.25em;margin-right:.35em;vertical-align:-.24em;border-radius:.3em;background:var(--fg);color:var(--bg)}
+.grp:has(.chan){display:flex;align-items:center;gap:.35em}
+.grp .chan{display:inline-grid;flex:none;place-items:center;width:1.25em;height:1.25em;border-radius:.3em;background:var(--fg);color:var(--bg)}
 .grp .chan svg{width:.72em;height:.72em}
 /* feed post */
 .gtrack .post{flex:0 0 calc((100% - (var(--vv) - 1) * 14px) / var(--vv));scroll-snap-align:start;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
