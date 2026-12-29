@@ -103,6 +103,22 @@ const PROJECTS=[
   did:['Visual direction. I took the identity created by another studio and turned it into templates for social media cards, stories and product campaigns.'],
   impact:['Engagement improved and the first products of the line performed well, which allowed the brand to launch a new product.'],
   sets:[{name:'Social cards, 15 shown',imgs:['assets/img/projects/toda-joana/posts/00.webp',...N('toda-joana/posts',14)],gal:3},{name:'Stories, 1080 x 1920',imgs:N('toda-joana/stories',2),narrow:true,cols:4}]},
+ {id:'winona',title:'Winona',type:[A,E],label:'Supplements · Concept',concept:'Independent concept project, not affiliated with Winona. The photos are AI-generated and art\u2011directed by me.',
+  covers:{[A]:I+'winona/cover-ads.webp',[E]:I+'winona/cover-email.webp'},
+  lines:{[A]:'Four Meta ads for a supplement line, each one testing a different reason to stop scrolling.',[E]:'A four-email flow, from the welcome email to a daily routine.'},
+  tagsBy:{[A]:['Meta Ads','Ad testing','AI imagery'],[E]:['Welcome flow','Email design','Mobile first']},
+  tags:['Meta Ads','Ad testing','Email design','AI imagery'],cols:3,
+  context:"Winona is a US women's health brand. This project works with its supplement line.",
+  problem:['An ad can look great and still not work. The brand needs ads that are fast to test and still look like Winona.'],
+  did:['I kept the identity the brand already has. I tested scenes with AI, built many layouts and chose four ads to test first. Then I designed the email flow with the same look.'],
+  made:['4 ads, 4 angles','4 emails for phone and desktop','AI product and lifestyle photos'],
+  views:{[E]:{
+   problem:['A welcome flow can try to say everything at once. Each email needs a single goal, and every button has to serve\u00a0it.'],
+   did:['I gave each email one job: say who the brand is, help pick a first product, go deep on one product, and turn it into a habit. I designed all four for phone and desktop, on the identity the brand already has.'],
+   made:['4 emails for phone and desktop','4 ads, 4 angles','AI product and lifestyle photos']}},
+  sets:[{group:'Meta Ads',chan:'feed',for:A,name:'Four ads, four angles: what is inside, the habit, who it is for, pattern break',imgs:N('winona/ads',4),r:'4/5',gal:3},{name:'Other versions I explored',imgs:N('winona/tests',1),r:'16/9',cols:1},
+        {group:'Emails',for:E,name:'Welcome flow, 4 emails',imgs:[],note:'Reviews in these emails are sample text. Send days are a suggestion.',mail:mails('winona/emails',[['Welcome','Day 0'],['Meet the formulas','Day 2'],['Magnesium Blend','Day 5'],['Your routine','Day 8']])},
+        {group:'AI images',name:'The full line',imgs:N('winona/hero',1),r:'16/9',cols:1},{name:'Product and lifestyle',imgs:N('winona/photos',8),r:'4/5',gal:3}]},
  {id:'felipe-cintra',title:'Felipe Cintra',type:[S,A],label:'Coaching',
   covers:{[S]:'assets/img/projects/felipe-cintra/cover.webp',[A]:'assets/img/projects/felipe-cintra/cover.webp'},fcover:'assets/img/projects/felipe-cintra/cover-tall.webp',
   lines:{[S]:'Carousels and stories for a business coach whose profile grew from 30K to 270K+ followers in one year.',[A]:'Checkout banners for two offers: DSN and Imersão Mais Renda.'},
@@ -142,11 +158,11 @@ const WK={'work-brand':B,'work-social':S,'work-ads':A,'work-email':E};
 const slug=c=>(Object.keys(WK).find(k=>WK[k]===c)||'').slice(5);
 const ANCHORS=['featured','work','about','contact',...Object.keys(WK)];
 
-const PCOL={hedra:'#F5A623',matryx:'#2D6BF0',gisele:'#8A4A32',vora:'#3F8A3A',"claudia-moreira":'#A97BFF',"toda-joana":'#7A1F45',"felipe-cintra":'#9A7B55',"daniella-freitas":'#C0703F',peregrinobrand:'#E8683A'};
+const PCOL={hedra:'#F5A623',matryx:'#2D6BF0',gisele:'#8A4A32',winona:'#5E4F86',vora:'#3F8A3A',"claudia-moreira":'#A97BFF',"toda-joana":'#7A1F45',"felipe-cintra":'#9A7B55',"daniella-freitas":'#C0703F',peregrinobrand:'#E8683A'};
 function cards(){
   return PROJECTS.filter(p=>p.type.includes(cat)).map(p=>{
     const cv=(p.covers&&p.covers[cat])||p.cover, ln=(p.lines&&p.lines[cat])||p.line, fit=(p.fits&&p.fits[cat])||p.fit;
-    return `<a class="card" href="#p-${p.id}${p.views?`--${slug(cat)}`:''}">
+    return `<a class="card" href="#p-${p.id}${p.concept||p.views?`--${slug(cat)}`:''}">
     <div class="cover"><img ${fit?'style="object-fit:contain"':''} src="${cv}" alt="${p.title}" loading="lazy"></div>
     <div class="row"><h3>${p.title}</h3><span class="label">${p.label}</span></div>
     <p>${ln}</p><div class="tags">${((p.tagsBy&&p.tagsBy[cat])||p.tags).map(t=>`<span>${t}</span>`).join('')}</div></a>`}).join('');
@@ -330,12 +346,12 @@ function project(ref){
     return `${head}<div class="set">${(p.type.length===1&&p.type[0]===B)||p.flow||!s.name?'':`<span class="label">${s.name}</span>`}${body}</div>`;
   }).join('');
   view.innerHTML=`<a class="back" href="#${focus?'work-'+from:'work'}">&larr; All work</a>
-  <section class="phead"><h1>${p.title}</h1><div class="meta"><span class="label">${p.label} · ${(focus&&p.type.includes(focus)?[focus,...p.type.filter(t=>t!==focus)]:p.type).map(t=>t.includes('-')?`<span style="white-space:nowrap">${t}</span>`:t).join(' · ')}</span><p style="margin:0">${p.context}</p><div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div></div></section>
+  <section class="phead"><h1>${p.title}</h1><div class="meta"><span class="label">${p.label} · ${(focus&&p.type.includes(focus)?[focus,...p.type.filter(t=>t!==focus)]:p.type).map(t=>t.includes('-')||t===E?`<span style="white-space:nowrap">${t}</span>`:t).join(' · ')}</span><p style="margin:0">${p.context}</p><div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div></div></section>
   <section class="case"><section><h3>Problem</h3>${p.problem.map(t=>`<p>${t}</p>`).join('')}</section><section><h3>What I did</h3>${p.did.map(t=>`<p>${t}</p>`).join('')}</section>${p.made?`<section><h3>What I made</h3><ul>${p.made.map(t=>`<li>${t}</li>`).join('')}</ul></section>`:`<section><h3>Impact</h3>${p.impact.map(t=>`<p>${t}</p>`).join('')}</section>`}</section>
   ${p.concept||p.note?`<div class="cnote"><p class="small">${p.concept||p.note}</p><div class="jump" role="group" aria-label="Jump to">${list.filter(s=>s.group).map(s=>`<button class="pill" type="button" data-j="${gid(s.group)}">${s.group}</button>`).join('')}</div></div>`:''}
   ${p.seals?`<section class="seals" aria-label="Behance features"><div class="sl">${p.seals.map(s=>`<div class="flag"><i class="fl ${s.c}"><b>${s.k}</b></i><div><span class="label">Featured in</span><strong>${s.t}</strong><em>${s.d}</em></div></div>`).join('')}</div><p class="small">Featured on Behance</p></section>`:''}
   ${sets}
-  ${p.views?`<div class="also"><span class="label">More from this project</span><div>${p.type.filter(t=>t!==(focus||B)).map(t=>`<a class="pill" href="#p-${p.id}--${slug(t)}">${t}</a>`).join('')}</div></div>`:''}
+  ${p.views&&!p.concept?`<div class="also"><span class="label">More from this project</span><div>${p.type.filter(t=>t!==(focus||B)).map(t=>`<a class="pill" href="#p-${p.id}--${slug(t)}">${t}</a>`).join('')}</div></div>`:''}
   <div class="next"><span class="label">Next project</span><a href="#p-${nx.id}">${nx.title} &rarr;</a></div>`;
   view.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.j).scrollIntoView({behavior:rm()?'auto':'smooth'}));
   view.querySelectorAll('.mails').forEach(m=>m.querySelectorAll('.mtog button').forEach(b=>b.onclick=()=>{m.dataset.v=b.dataset.v;m.querySelectorAll('.mtog button').forEach(x=>x.setAttribute('aria-pressed',x===b));m.querySelectorAll('.mdev').forEach(d=>d.scrollTop=0)}));
