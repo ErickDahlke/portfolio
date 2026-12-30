@@ -14,8 +14,9 @@ module.exports = async (req, res) => {
       if (typeof b === 'string') { try { b = JSON.parse(b); } catch (e) { b = null; } }
       b = b || {};
       if (b.sair) { cookie('', 0); return res.status(200).json({ ok: true }); }
-      const [n] = await redis([['INCR', 'tentativas'], ['EXPIRE', 'tentativas', 900, 'NX']]);
-      if (n > 10) return res.status(429).json({ erro: 'Muitas tentativas. Espere 15 minutos.' });
+      const [n, , ttl] = await redis([['INCR', 'tentativas'], ['EXPIRE', 'tentativas', 900, 'NX'], ['TTL', 'tentativas']]);
+      const min = Math.max(1, Math.ceil(ttl / 60));
+      if (n > 10) return res.status(429).json({ erro: `Muitas tentativas. Espere ${min} ${min === 1 ? 'minuto' : 'minutos'}.` });
       const typed = clean(b.senha);
       if (!typed || !same(typed, clean(process.env.PAINEL_SENHA))) return res.status(401).json({ erro: 'Senha incorreta.' });
       await redis([['DEL', 'tentativas']]);
