@@ -3459,6 +3459,24 @@ tbody.dr.dn > tr,
   }
 }
 
+/* the brief: two by two on wide screens, so label and text stay together */
+@media (min-width: 901px) {
+  .brief .rows {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 20px;
+    border-top: 0;
+  }
+  .brief .rows > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    align-content: start;
+    padding: 22px 0 26px;
+    border-top: 1px solid var(--line);
+    border-bottom: 0;
+  }
+}
+
 .gt {
   gap: 0 !important;
   padding-bottom: 0 !important;
