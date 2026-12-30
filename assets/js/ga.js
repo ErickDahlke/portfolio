@@ -10,6 +10,7 @@
   if(saved==='yes'||!ask)start();else banner();
 
   function start(){
+    log();
     window.dataLayer=window.dataLayer||[];
     function gtag(){dataLayer.push(arguments)}
     gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
@@ -34,11 +35,28 @@
     if(home)addEventListener('hashchange',function(){setTimeout(view,0)});
   }
 
+  /* Private visit log: which case study was opened, from which channel, for how long. No cookie, no name, no IP. */
+  function log(){
+    var m=/^\/(?:case-studies\/)?(cgk-linens|winona|zulay|hoppy-sips)(?:\/|$)/.exec(location.pathname);
+    if(!m||navigator.webdriver||!navigator.sendBeacon)return;
+    var e={'cgk-linens':'cgk','hoppy-sips':'hoppy'}[m[1]]||m[1], q=new URLSearchParams(location.search);
+    var c=(q.get('de')||q.get('utm_source')||'').toLowerCase();
+    c=/linkedin/.test(c)?'linkedin':/mail/.test(c)?'email':/form/.test(c)?'formulario':'';
+    if(!c&&/linkedin|lnkd\.in/.test(document.referrer))c='linkedin';
+    var id=(Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)+'00000000').slice(0,16);
+    function send(o){navigator.sendBeacon('/api/visita',new Blob([JSON.stringify(o)],{type:'application/json'}))}
+    send({id:id,e:e,c:c||'outros'});
+    var open=0, since=document.hidden?0:Date.now();
+    function pause(){if(since){open+=Date.now()-since;since=0;send({id:id,s:open/1000})}}
+    document.addEventListener('visibilitychange',function(){if(document.hidden)pause();else since=Date.now()});
+    addEventListener('pagehide',pause);
+  }
+
   function banner(){
     var css=document.createElement('style');
     css.textContent='.gac{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;max-width:min(360px,calc(100vw - 32px));box-sizing:border-box;padding:16px;border:1px solid #111210;border-radius:14px;background:#F3F2EE;color:#111210;font:400 14px/1.5 Inter,-apple-system,sans-serif;text-align:left}.gac p{margin:0 0 12px;font:inherit;color:inherit}.gac div{display:flex;gap:8px}.gac button{font:500 14px/1 Inter,-apple-system,sans-serif;padding:10px 18px;border-radius:99px;border:1px solid #111210;background:transparent;color:#111210;cursor:pointer}';
     var box=document.createElement('section');box.className='gac';box.setAttribute('aria-label','Cookie consent');
-    box.innerHTML='<p>I use Google Analytics cookies to see which projects get visited. No ads.</p><div><button type="button" data-c="yes">Accept</button><button type="button" data-c="no">Decline</button></div>';
+    box.innerHTML='<p>I use Google Analytics cookies and a simple visit log to see which projects get opened, and from which city. No ads.</p><div><button type="button" data-c="yes">Accept</button><button type="button" data-c="no">Decline</button></div>';
     box.addEventListener('click',function(e){
       var c=e.target.getAttribute('data-c');if(!c)return;
       try{localStorage.setItem(KEY,c)}catch(err){}

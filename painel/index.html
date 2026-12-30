@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Painel de estudos de caso</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/brand/favicon-64.png">
+<style>
+:root{--ink:#111210;--mute:#5f605b;--line:#deddd7;--paper:#fff;--ok:#1c6b3f;--okbg:#e7f3ea;--far:#2747c7}
+*{box-sizing:border-box;margin:0}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.5 Inter,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.w{max-width:1120px;margin:0 auto;padding:0 24px}
+[hidden]{display:none!important}
+header{padding:40px 0 36px;border-bottom:1px solid var(--line)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px}
+.top b{font-weight:600}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.08;letter-spacing:-.035em;font-weight:500;margin:20px 0 12px}
+header p,.sub{color:var(--mute);max-width:34em}
+section{padding:44px 0 48px;border-bottom:1px solid var(--line)}
+.hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px 24px;flex-wrap:wrap;margin-bottom:20px}
+h2{font-size:28px;line-height:1.2;letter-spacing:-.025em;font-weight:500}
+h3{font-size:18px;font-weight:500;letter-spacing:-.01em}
+a{color:var(--far)}
+.g{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.c{border:1px solid var(--line);padding:20px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-height:236px}
+.c.on{border-color:var(--far);box-shadow:inset 0 0 0 1px var(--far)}
+.st{font-size:14px;font-weight:500;padding:3px 10px;background:#f1f0ec;color:var(--mute)}
+.on .st{background:var(--okbg);color:var(--ok)}
+.c p{font-size:15px;line-height:1.45}.c p span{color:var(--mute);display:block}
+.t{font-size:14px;color:var(--mute)}
+button{font:500 15px/1 inherit;font-family:inherit;cursor:pointer;border:1px solid var(--ink);background:none;color:var(--ink);min-height:44px;padding:0 18px;border-radius:99px}
+button:hover{background:#f1f0ec}
+.c button{margin-top:auto;border-color:var(--line);font-size:14px;padding:0 14px}
+:focus-visible{outline:3px solid var(--far);outline-offset:2px}
+.dark{background:var(--ink);color:#fff}.dark:hover{background:#33342f}
+form{max-width:360px;padding:40px 0;display:grid;gap:12px}
+input[type=password]{font:inherit;height:48px;padding:0 14px;border:1px solid var(--mute);width:100%}
+.err{color:#a3261b;min-height:1.5em}
+label.f{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}label.f input{width:20px;height:20px;accent-color:var(--far)}
+.tb{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mute);font-size:14px}
+th,td{padding:12px 16px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+tr.far td:last-child{color:var(--far);font-weight:500}
+@media(max-width:960px){.g{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.g{grid-template-columns:1fr}.c{min-height:0}.c button{margin-top:6px}
+thead{display:none}tr{display:grid;padding:12px 0;border-bottom:1px solid var(--line)}td{border:0;padding:1px 0}td:nth-child(2){font-weight:500}}
+</style>
+</head>
+<body>
+<header><div class="w"><div class="top"><b>Erick Dahlke</b><button id="out" hidden>Sair</button></div>
+<h1>Painel de estudos de caso</h1><p>Quando cada estudo foi aberto, por qual canal, de onde e por quanto tempo. Atualiza sozinho a cada minuto.</p></div></header>
+<main class="w">
+<form id="login" hidden><label for="pw">Senha</label><input id="pw" type="password" autocomplete="current-password" required><button class="dark">Entrar</button><p class="err" role="alert"></p></form>
+<p id="msg" role="status" style="padding:40px 0">Carregando…</p>
+<div id="app" hidden><div id="studies"></div>
+<section style="border:0"><div class="hd"><h2>Linha do tempo</h2><label class="f"><input type="checkbox" id="far"> Só fora do Brasil</label></div>
+<div class="tb"><table><thead><tr><th>Quando (Brasília)</th><th>Estudo</th><th>Canal</th><th>Tempo aberto</th><th>De onde</th></tr></thead><tbody id="rows"></tbody></table></div><p id="none" class="sub"></p></section></div>
+</main>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},data=[];
+var S=[['cgk','CGK Linens','/case-studies/cgk-linens/'],['winona','Winona','/case-studies/winona/'],['zulay','Zulay Kitchen','/case-studies/zulay/'],['hoppy','Hoppy Sips','/hoppy-sips/']];
+var C=[['linkedin','LinkedIn'],['email','E-mail'],['formulario','Formulário do site'],['outros','Link sem identificação']];
+var name=function(L,k){return (L.find(function(x){return x[0]===k})||[,k])[1]};
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+function when(t,z){try{return new Date(t).toLocaleString('pt-BR',{timeZone:z||'America/Sao_Paulo',weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).replace('.','')}catch(e){return ''}}
+var land;try{land=new Intl.DisplayNames('pt-BR',{type:'region'})}catch(e){}
+function place(v){var p=v.p;try{p=land.of(v.p)||v.p}catch(e){}return [v.l,v.p==='US'||v.p==='BR'?v.r:'',p].filter(Boolean).join(', ')||'Lugar desconhecido'}
+function dur(s){return s===null||s===undefined?'Sem registro':s<60?s+' s':Math.floor(s/60)+' min '+(s%60)+' s'}
+function draw(){
+  var box=$('#studies');box.textContent='';
+  S.forEach(function(st){
+    var sec=el('section'),hd=el('div','hd'),a=el('a','','Abrir estudo');a.href=st[2];hd.append(el('h2','',st[1]),a);
+    var g=el('div','g');
+    C.forEach(function(ch){
+      var vs=data.filter(function(v){return v.e===st[0]&&v.c===ch[0]}),v=vs[0],c=el('div','c'+(v?' on':''));
+      c.append(el('h3','',ch[1]),el('span','st',v?'Abriu':'Ainda não abriu'));
+      if(v){
+        var p=el('p','',when(v.t)+' em Brasília');
+        if(v.z&&v.p!=='BR'&&when(v.t,v.z))p.append(el('span','',when(v.t,v.z)+' no local'));
+        c.append(p,el('p','t',place(v)+', '+v.d),el('p','t',vs.length===1?'1 abertura':vs.length+' aberturas'));
+      }
+      if(ch[0]!=='outros'){var b=el('button','','Copiar link');b.setAttribute('aria-label','Copiar link de '+st[1]+' para '+ch[1]);
+        b.onclick=function(){var u=location.origin+st[2]+'?de='+ch[0];navigator.clipboard.writeText(u).then(function(){b.textContent='Copiado';setTimeout(function(){b.textContent='Copiar link'},1500)},function(){prompt('Copie o link:',u)})};c.append(b)}
+      g.append(c)});
+    sec.append(hd,g);box.append(sec)});
+  rows()}
+function rows(){
+  var f=$('#far').checked,tb=$('#rows'),L=data.filter(function(v){return !f||(v.p&&v.p!=='BR')}).slice(0,200);tb.textContent='';
+  L.forEach(function(v){var r=el('tr',v.p&&v.p!=='BR'?'far':'');[when(v.t),name(S,v.e),name(C,v.c),dur(v.s),place(v)+', '+v.d].forEach(function(x){r.append(el('td','',x))});tb.append(r)});
+  $('.tb').hidden=!L.length;$('#none').textContent=L.length?'':f?'Nenhuma visita de fora do Brasil ainda.':'Nenhuma visita ainda. Elas aparecem aqui assim que alguém abrir um estudo.'}
+function show(w,m){$('#login').hidden=w!=='login';$('#app').hidden=w!=='app';$('#out').hidden=w!=='app';$('#msg').hidden=!m;$('#msg').textContent=m||''}
+function load(){return fetch('/api/painel',{cache:'no-store'}).then(function(r){return r.json().then(function(j){
+  if(r.status===401)return show('login');
+  if(r.status===503)return show('','Falta ligar no Vercel: '+[!j.falta.db&&'o banco de dados',!j.falta.senha&&'a senha (PAINEL_SENHA)'].filter(Boolean).join(' e ')+'.');
+  if(!r.ok)throw 0;
+  data=j.visitas;var foc=document.activeElement;if(!(foc&&foc.closest&&foc.closest('#studies'))||$('#app').hidden)draw();else rows();show('app')})})
+  .catch(function(){if($('#app').hidden)show('','Não consegui carregar agora. Tento de novo em um minuto.')})}
+$('#login').onsubmit=function(e){e.preventDefault();var er=$('.err');er.textContent='';
+  fetch('/api/painel',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({senha:$('#pw').value})}).then(function(r){return r.json().then(function(j){if(!r.ok){er.textContent=j.erro||'Não consegui entrar.';return}$('#pw').value='';load()})}).catch(function(){er.textContent='Sem conexão. Tente de novo.'})};
+$('#out').onclick=function(){fetch('/api/painel',{method:'POST',headers:{'Content-Type':'application/json'},body:'{"sair":true}'}).then(function(){data=[];show('login')})};
+$('#far').onchange=rows;load();setInterval(function(){if(!document.hidden&&$('#login').hidden)load()},60000);
+})();
+</script>
+</body>
+</html>
