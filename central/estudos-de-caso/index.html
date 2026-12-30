@@ -35,7 +35,7 @@ button:hover{background:#f1f0ec}
 :focus-visible{outline:3px solid var(--far);outline-offset:2px}
 .dark{background:var(--ink);color:#fff}.dark:hover{background:#33342f}
 form{max-width:360px;padding:40px 0;display:grid;gap:12px}
-input[type=password]{font:inherit;height:48px;padding:0 14px;border:1px solid var(--mute);width:100%}
+#pw{font:inherit;height:48px;padding:0 14px;border:1px solid var(--mute);width:100%}
 .err{color:#a3261b;min-height:1.5em}
 label.f{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}label.f input{width:20px;height:20px;accent-color:var(--far)}
 .tb{overflow-x:auto}
@@ -52,7 +52,7 @@ thead{display:none}tr{display:grid;padding:12px 0;border-bottom:1px solid var(--
 <header><div class="w"><div class="top"><b>Erick Dahlke</b><button id="out" hidden>Sair</button></div>
 <h1>Painel de estudos de caso</h1><p>Quando cada estudo foi aberto, por qual canal, de onde e por quanto tempo. Atualiza sozinho a cada minuto.</p></div></header>
 <main class="w">
-<form id="login" hidden><label for="pw">Senha</label><input id="pw" type="password" autocomplete="current-password" required><button class="dark">Entrar</button><p class="err" role="alert"></p></form>
+<form id="login" hidden><label for="pw">Senha</label><input id="pw" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required><label class="f"><input type="checkbox" id="see"> Mostrar senha</label><button class="dark">Entrar</button><p class="err" role="alert"></p></form>
 <p id="msg" role="status" style="padding:40px 0">Carregando…</p>
 <div id="app" hidden><div id="studies"></div>
 <section style="border:0"><div class="hd"><h2>Linha do tempo</h2><label class="f"><input type="checkbox" id="far"> Só fora do Brasil</label></div>
@@ -98,6 +98,7 @@ function load(){return fetch('/api/painel',{cache:'no-store'}).then(function(r){
   if(!r.ok)throw 0;
   data=j.visitas;var foc=document.activeElement;if(!(foc&&foc.closest&&foc.closest('#studies'))||$('#app').hidden)draw();else rows();show('app')})})
   .catch(function(){if($('#app').hidden)show('','Não consegui carregar agora. Tento de novo em um minuto.')})}
+$('#see').onchange=function(){$('#pw').type=this.checked?'text':'password'};
 $('#login').onsubmit=function(e){e.preventDefault();var er=$('.err');er.textContent='';
   fetch('/api/painel',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({senha:$('#pw').value})}).then(function(r){return r.json().then(function(j){if(!r.ok){er.textContent=j.erro||'Não consegui entrar.';return}$('#pw').value='';load()})}).catch(function(){er.textContent='Sem conexão. Tente de novo.'})};
 $('#out').onclick=function(){fetch('/api/painel',{method:'POST',headers:{'Content-Type':'application/json'},body:'{"sair":true}'}).then(function(){data=[];show('login')})};

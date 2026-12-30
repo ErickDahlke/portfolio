@@ -1,5 +1,8 @@
 // Private panel data. The password lives only in the PAINEL_SENHA environment variable.
 const { ready, redis, same, token, logged } = require('./_base');
+// Spaces or line breaks pasted around the password, and accent encoding, should not block the login.
+const clean = (s) => (typeof s === 'string' ? s.slice(0, 500).normalize('NFC').trim() : '');
+
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   const ok = ready();
@@ -13,7 +16,8 @@ module.exports = async (req, res) => {
       if (b.sair) { cookie('', 0); return res.status(200).json({ ok: true }); }
       const [n] = await redis([['INCR', 'tentativas'], ['EXPIRE', 'tentativas', 900, 'NX']]);
       if (n > 10) return res.status(429).json({ erro: 'Muitas tentativas. Espere 15 minutos.' });
-      if (!same(b.senha || '', process.env.PAINEL_SENHA)) return res.status(401).json({ erro: 'Senha incorreta.' });
+      const typed = clean(b.senha);
+      if (!typed || !same(typed, clean(process.env.PAINEL_SENHA))) return res.status(401).json({ erro: 'Senha incorreta.' });
       await redis([['DEL', 'tentativas']]);
       cookie(token(), 7776000);
       return res.status(200).json({ ok: true });
