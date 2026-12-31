@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Central | ERD Studio</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/brand/favicon-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,300&display=swap">
+<link rel="stylesheet" href="/central/central.css">
+<script>try{var t=localStorage.getItem('tema');if(t)document.documentElement.dataset.tema=t}catch(e){}</script>
+</head>
+<body>
+<form id="login" hidden>
+  <b class="logo">ERD Studio</b>
+  <h1>Sua central</h1><p class="mute">Entre para ver o seu dia.</p>
+  <label for="pw">Senha</label><input id="pw" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required>
+  <label class="chk"><input type="checkbox" id="see"> Mostrar senha</label>
+  <button class="p">Entrar</button><p class="err" role="alert"></p>
+</form>
+<p id="msg" role="status">Carregando…</p>
+<div id="app" hidden>
+  <nav aria-label="Menu"><b class="logo">ERD Studio</b><div id="menu"></div></nav>
+  <main id="tela" tabindex="-1"></main>
+</div>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="/central/central.js"></script>
+</body>
+</html>
