@@ -2,7 +2,7 @@
 'use strict';
 var $ = function (s, p) { return (p || document).querySelector(s); }, $$ = function (s, p) { return Array.prototype.slice.call((p || document).querySelectorAll(s)); };
 var ETAPAS = [['prospectar', 'A prospectar', '#9a978c'], ['preparando', 'Preparando', '#c9a94e'], ['enviada', 'Mensagem enviada', '#4c7a9b'], ['conversa', 'Em conversa', '#85648f'], ['proposta', 'Proposta enviada', '#c06a2b'], ['fechou', 'Fechou', '#4f8a60'], ['naodeu', 'Não deu certo', '#77776f']];
-var SITS = [['fazer', 'A fazer', '#9a978c'], ['fazendo', 'Fazendo', '#4c7a9b'], ['ajustar', 'Ajustar', '#c06a2b'], ['aprovar', 'Para aprovar', '#85648f'], ['feito', 'Feito', '#4f8a60']];
+var SITS = [['fazer', 'A fazer', '#9a978c'], ['fazendo', 'Fazendo', '#4c7a9b'], ['ajustar', 'Ajustar', '#c06a2b'], ['aprovar', 'Aprovação interna', '#85648f'], ['feito', 'Feito', '#4f8a60']];
 var CORES = ['#2f6f73', '#8a6d1f', '#4c7a9b', '#85648f', '#a24c40', '#4f7f58', '#6a6a62', '#9a5a2a'];
 var ESSENCIAL = [['nome', 'Nome'], ['site', 'Site'], ['nicho', 'Nicho'], ['contato', 'Nome do contato'], ['email', 'E-mail ou Instagram'], ['passo', 'Próximo passo'], ['quando', 'Quando']];
 var MODELOS = { 'Em branco': [], 'Campanha': ['Conceito da campanha', 'Peças do site', 'E-mails', 'Posts para as redes', 'Revisão final'], 'Identidade visual': ['Pesquisa e referências', 'Logo', 'Aplicações', 'Guia de marca'], 'Site': ['Estrutura das páginas', 'Textos', 'Layout', 'Construção', 'Testes', 'Publicação'], 'E-mail marketing': ['Diagnóstico', 'Fluxo de boas-vindas', 'Campanhas do mês', 'Relatório'] };
