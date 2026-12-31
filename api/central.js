@@ -32,7 +32,6 @@ function tarefa(t) {
 function config(c) {
   return {
     metaSemana: Math.min(200, Math.max(1, Math.round(Number(c.metaSemana)) || 10)),
-    mensagens: (Array.isArray(c.mensagens) ? c.mensagens : []).slice(0, 30).map((m) => ({ nome: txt(m && m.nome, 80), texto: txt(m && m.texto, 4000) })).filter((m) => m.nome || m.texto),
   };
 }
 const TIPOS = { clientes: ['central:clientes', cliente], tarefas: ['central:tarefas', tarefa] };
